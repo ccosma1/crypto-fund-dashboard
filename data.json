@@ -1,0 +1,17 @@
+{
+  "updated_utc": "2026-12-25T19:46:40Z",
+  "status": "Awaiting Deposit",
+  "account_eur": 0.0,
+  "account_usd": 0.0,
+  "stake_eur": 0.0,
+  "stake_usd": 0.0,
+  "stake_pct": 0,
+  "available_eur": 0.0,
+  "available_usd": 0.0,
+  "pnl_eur": 0.0,
+  "pnl_usd": 0.0,
+  "pnl_pct": 0.0,
+  "open_count": 0,
+  "open_trades": [],
+  "closed_trades": []
+}

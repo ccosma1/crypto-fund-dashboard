@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0f14">
+  <title>Crypto Fund</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef1f4;
+      --card: #ffffff;
+      --ink: #14181f;
+      --muted: #5c6772;
+      --line: #e1e6ec;
+      --up: #0c7a4b;
+      --down: #b42318;
+      --stake: #e7f5ef;
+      --pill: #e6ebf0;
+      --halt-bg: #fde8e6;
+      --shadow: 0 1px 2px rgba(20, 24, 31, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0c0f14;
+        --card: #151a21;
+        --ink: #f4f6f8;
+        --muted: #b7c0ca;
+        --line: #2a313b;
+        --up: #3ddc97;
+        --down: #ff8d80;
+        --stake: #13261e;
+        --pill: #2a313b;
+        --halt-bg: #3a1d1b;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.35;
+    }
+    .wrap {
+      width: min(100%, 30rem);
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    header { margin-bottom: 16px; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+    h2 { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .updated { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .pill {
+      margin: 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--pill);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill.live { background: var(--stake); color: var(--up); }
+    .pill.halt { background: var(--halt-bg); color: var(--down); }
+    .metrics { display: grid; gap: 10px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px 16px 15px;
+    }
+    .split { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 10px; }
+    .k {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .v {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero .v { margin-top: 8px; font-size: clamp(34px, 10vw, 44px); font-weight: 700; }
+    .s {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    section { margin-top: 22px; }
+    .trade { padding: 14px 14px 15px; }
+    .trade + .trade { margin-top: 10px; }
+    .trade-top { display: flex; align-items: baseline; gap: 8px; }
+    .trade-top h3 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .side { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .side.long { color: var(--up); }
+    .side.short { color: var(--down); }
+    .lev { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .stake-call { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--stake); }
+    .stake-call .v { font-size: 28px; }
+    dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 14px 0 0; }
+    dl div { min-width: 0; }
+    dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    dd { margin: 3px 0 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    dd span, .s span { font-weight: 500; }
+    .closed { list-style: none; margin: 0; padding: 2px 14px; }
+    .closed li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 12px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .closed li:first-child { border-top: 0; }
+    .who { font-weight: 700; }
+    .who .side { margin-left: 6px; }
+    .result { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .result span, .closed time { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .closed time { grid-column: 1 / -1; }
+    .empty {
+      margin: 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    @media (max-width: 340px) {
+      .pair, .split, dl { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-row">
+        <h1>Crypto Fund</h1>
+        <p id="status" class="pill">Loading</p>
+      </div>
+      <p class="updated">Last updated <time id="updated" datetime="">…</time></p>
+    </header>
+    <main id="main"></main>
+    <noscript><p class="empty">This page needs JavaScript to show the latest figures.</p></noscript>
+  </div>
+  <script>
+    const statusEl = document.querySelector("#status");
+    const updatedEl = document.querySelector("#updated");
+    const mainEl = document.querySelector("#main");
+    let seen = false;
+
+    function isNum(n) {
+      return typeof n === "number" && Number.isFinite(n);
+    }
+
+    function safeText(s) {
+      if (typeof s !== "string") return "";
+      if (/erd1|0x[a-f0-9]{8,}|\b[a-f0-9]{64}\b|caleb|cosma/i.test(s)) return "";
+      return s.replace(/[^\w .+\-]/g, "").trim().slice(0, 48);
+    }
+
+    function money(n, symbol, signed) {
+      if (!isNum(n)) return "—";
+      const abs = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (!signed) return (n < 0 ? "−" : "") + symbol + abs;
+      if (n > 0) return "+" + symbol + abs;
+      if (n < 0) return "−" + symbol + abs;
+      return symbol + abs;
+    }
+
+    function pct(n, signed) {
+      if (!isNum(n)) return "";
+      const abs = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (!signed) return abs + "%";
+      if (n > 0) return "+" + abs + "%";
+      if (n < 0) return "−" + abs + "%";
+      return abs + "%";
+    }
+
+    function price(n) {
+      if (!isNum(n)) return "—";
+      const abs = Math.abs(n);
+      const digits = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
+      const body = abs.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+      return (n < 0 ? "−" : "") + body;
+    }
+
+    function leverage(n) {
+      if (!isNum(n) || n <= 0) return "";
+      const rounded = Math.round(n * 100) / 100;
+      const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/0$/, "");
+      return text + "×";
+    }
+
+    function tone(n) {
+      if (!isNum(n) || n === 0) return "";
+      return n > 0 ? "up" : "down";
+    }
+
+    function berlin(iso) {
+      if (typeof iso !== "string" || !iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Berlin",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      }).format(d);
+    }
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function card(cls) {
+      return el("article", cls ? "card " + cls : "card");
+    }
+
+    function metric(label, value, sub, valueCls) {
+      const box = el("div");
+      box.append(el("p", "k", label), el("p", valueCls ? "v " + valueCls : "v", value));
+      if (sub) box.append(el("p", "s", sub));
+      return box;
+    }
+
+    function fact(label, value, sub, valueCls) {
+      const box = el("div");
+      box.append(el("dt", "", label));
+      const dd = el("dd", valueCls || "", value);
+      if (sub) dd.append(el("span", "", sub));
+      box.append(dd);
+      return box;
+    }
+
+    function setStatus(text) {
+      const clean = safeText(text) || "Unknown";
+      statusEl.textContent = clean;
+      const low = clean.toLowerCase();
+      statusEl.className = low === "live" ? "pill live" : (low.includes("halt") || low.includes("stop") ? "pill halt" : "pill");
+    }
+
+    function render(data) {
+      const when = berlin(data.updated_utc);
+      updatedEl.textContent = when || "—";
+      updatedEl.dateTime = typeof data.updated_utc === "string" ? data.updated_utc : "";
+      setStatus(data.status);
+
+      const open = Array.isArray(data.open_trades) ? data.open_trades : [];
+      const closed = Array.isArray(data.closed_trades) ? data.closed_trades.slice(0, 10) : [];
+      mainEl.replaceChildren();
+
+      const metrics = el("div", "metrics");
+      const hero = card("hero");
+      hero.append(metric("Account value", money(data.account_eur, "€", false), money(data.account_usd, "$", false)));
+      metrics.append(hero);
+
+      const stake = card();
+      const split = el("div", "split");
+      const share = pct(data.stake_pct, false);
+      const stakeSub = [money(data.stake_usd, "$", false), share ? share + " of account" : ""].filter(Boolean).join(" · ");
+      split.append(
+        metric("Money at stake", money(data.stake_eur, "€", false), stakeSub),
+        metric("Available", money(data.available_eur, "€", false), money(data.available_usd, "$", false))
+      );
+      stake.append(split);
+      metrics.append(stake);
+
+      const pair = el("div", "pair");
+      const pnl = card();
+      const pnlSub = [money(data.pnl_usd, "$", true), pct(data.pnl_pct, true)].filter(Boolean).join(" · ");
+      pnl.append(metric("Total PnL", money(data.pnl_eur, "€", true), pnlSub, tone(data.pnl_eur)));
+      const openCard = card();
+      openCard.append(metric("Open trades", String(open.length), safeText(data.status) || "Unknown"));
+      pair.append(pnl, openCard);
+      metrics.append(pair);
+      mainEl.append(metrics);
+
+      const openSec = el("section");
+      openSec.append(el("h2", "", "Open trades"));
+      if (!open.length) {
+        openSec.append(el("p", "empty", "No open trades right now — watching for setups."));
+      } else {
+        open.forEach(function (trade) {
+          const box = card("trade");
+          const top = el("div", "trade-top");
+          top.append(el("h3", "", safeText(trade.coin) || "—"));
+          const side = trade.side === "Long" || trade.side === "Short" ? trade.side : "";
+          if (side) top.append(el("span", "side " + side.toLowerCase(), side));
+          const lev = leverage(trade.leverage);
+          if (lev) top.append(el("span", "lev", lev));
+          box.append(top);
+
+          const call = el("div", "stake-call");
+          call.append(
+            el("p", "k", "Margin at stake"),
+            el("p", "v", money(trade.stake_eur, "€", false)),
+            el("p", "s", money(trade.stake_usd, "$", false))
+          );
+          box.append(call);
+
+          const facts = el("dl");
+          const sizeSub = money(trade.size_usd, "$", false);
+          facts.append(fact("Size", money(trade.size_eur, "€", false), sizeSub === "—" ? "" : sizeSub));
+          facts.append(fact("Entry", price(trade.entry)));
+          facts.append(fact("Current", price(trade.mark)));
+          const pnlBits = [money(trade.pnl_usd, "$", true), pct(trade.pnl_pct, true)].filter(function (bit) { return bit && bit !== "—"; });
+          facts.append(fact("Unrealized", money(trade.pnl_eur, "€", true), pnlBits.join(" · "), tone(trade.pnl_eur)));
+          facts.append(fact("Stop-loss", price(trade.stop)));
+          facts.append(fact("Take-profit", price(trade.take_profit)));
+          box.append(facts);
+          openSec.append(box);
+        });
+      }
+      mainEl.append(openSec);
+
+      const closedSec = el("section");
+      closedSec.append(el("h2", "", "Recent closed trades"));
+      if (!closed.length) {
+        closedSec.append(el("p", "empty", "No closed trades yet."));
+      } else {
+        const list = el("ul", "closed card");
+        closed.forEach(function (trade) {
+          const item = el("li");
+          const who = el("div", "who");
+          who.append(document.createTextNode(safeText(trade.coin) || "—"));
+          if (trade.side === "Long" || trade.side === "Short") who.append(el("span", "side " + trade.side.toLowerCase(), trade.side));
+          const result = el("div", "result " + tone(trade.pnl_eur));
+          result.append(document.createTextNode(money(trade.pnl_eur, "€", true)));
+          const extra = [money(trade.pnl_usd, "$", true), pct(trade.pnl_pct, true)].filter(function (bit) { return bit && bit !== "—"; });
+          if (extra.length) result.append(el("span", "", extra.join(" · ")));
+          item.append(who, result);
+          const stamp = berlin(trade.closed_utc);
+          if (stamp) {
+            const time = el("time", "", stamp);
+            time.dateTime = trade.closed_utc;
+            item.append(time);
+          }
+          list.append(item);
+        });
+        closedSec.append(list);
+      }
+      mainEl.append(closedSec);
+    }
+
+    function showError() {
+      statusEl.textContent = "Offline";
+      statusEl.className = "pill halt";
+      updatedEl.textContent = "—";
+      mainEl.replaceChildren(el("p", "empty", "Dashboard figures aren’t available right now."));
+    }
+
+    async function tick() {
+      try {
+        const res = await fetch("data.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("status");
+        const data = await res.json();
+        render(data);
+        seen = true;
+      } catch (err) {
+        if (!seen) showError();
+      }
+    }
+
+    tick();
+    setInterval(tick, 30000);
+  </script>
+</body>
+</html>
