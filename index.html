@@ -53,7 +53,7 @@
       padding: calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
     }
     header { margin-bottom: 16px; }
-    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .title-row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
     h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
     h2 { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     .updated { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
@@ -112,23 +112,21 @@
     .stake-call { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--stake); }
     .stake-call .v { font-size: 28px; }
     dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 14px 0 0; }
-    dl div { min-width: 0; }
+    dl div, .split > div, .pair > * { min-width: 0; }
     dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-    dd { margin: 3px 0 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    dd span, .s span { font-weight: 500; }
+    dd { margin: 3px 0 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    dd span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    dd.up span.up, dd.down span.down { color: inherit; font-weight: 600; }
     .closed { list-style: none; margin: 0; padding: 2px 14px; }
     .closed li {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2px 12px;
-      align-items: baseline;
+      display: block;
       padding: 12px 0;
       border-top: 1px solid var(--line);
     }
     .closed li:first-child { border-top: 0; }
     .who { font-weight: 700; }
     .who .side { margin-left: 6px; }
-    .result { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .result { margin-top: 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .result span, .closed time { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
     .closed time { grid-column: 1 / -1; }
     .empty {
@@ -326,8 +324,15 @@
           facts.append(fact("Size", money(trade.size_eur, "€", false), sizeSub === "—" ? "" : sizeSub));
           facts.append(fact("Entry", price(trade.entry)));
           facts.append(fact("Current", price(trade.mark)));
-          const pnlBits = [money(trade.pnl_usd, "$", true), pct(trade.pnl_pct, true)].filter(function (bit) { return bit && bit !== "—"; });
-          facts.append(fact("Unrealized", money(trade.pnl_eur, "€", true), pnlBits.join(" · "), tone(trade.pnl_eur)));
+          const unreal = el("div");
+          unreal.append(el("dt", "", "Unrealized"));
+          const unrealValue = el("dd", tone(trade.pnl_eur), money(trade.pnl_eur, "€", true));
+          const unrealPct = pct(trade.pnl_pct, true);
+          if (unrealPct) unrealValue.append(el("span", tone(trade.pnl_pct), unrealPct));
+          const unrealUsd = money(trade.pnl_usd, "$", true);
+          if (unrealUsd !== "—") unrealValue.append(el("span", "", unrealUsd));
+          unreal.append(unrealValue);
+          facts.append(unreal);
           facts.append(fact("Stop-loss", price(trade.stop)));
           facts.append(fact("Take-profit", price(trade.take_profit)));
           box.append(facts);
