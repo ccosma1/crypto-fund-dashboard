@@ -1,25 +1,25 @@
 {
-  "updated_utc": "2026-12-26T16:30:13Z",
+  "updated_utc": "2026-12-26T16:30:34Z",
   "status": "Live",
-  "account_eur": 97.55,
-  "account_usd": 104.33,
-  "perps_usd": 104.33,
-  "perps_eur": 97.55,
+  "account_eur": 97.58,
+  "account_usd": 104.37,
+  "perps_usd": 104.37,
+  "perps_eur": 97.58,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": -0.45,
-  "unrealized_eur": -0.42,
+  "unrealized_usd": -0.4,
+  "unrealized_eur": -0.37,
   "account_leverage": 2.65,
   "wins": 0,
   "losses": 0,
   "win_rate_pct": null,
-  "long_usd": 276.78,
+  "long_usd": 276.82,
   "short_usd": 0.0,
-  "notional_usd": 276.78,
-  "btc_price_usd": 49310.5,
-  "btc_equivalent": 0.00211575,
+  "notional_usd": 276.82,
+  "btc_price_usd": 49330.5,
+  "btc_equivalent": 0.00211563,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -47,12 +47,8 @@
       "value_usd": 104.85
     },
     {
-      "t": "2026-12-26T16:30:12Z",
-      "value_usd": 104.34
-    },
-    {
-      "t": "2026-12-26T16:30:13Z",
-      "value_usd": 104.33
+      "t": "2026-12-26T16:30:33Z",
+      "value_usd": 104.37
     }
   ],
   "pnl_curve": [
@@ -69,16 +65,12 @@
       "pnl_usd": 0.01
     },
     {
-      "t": "2026-12-26T16:30:12Z",
-      "pnl_usd": -0.5
-    },
-    {
-      "t": "2026-12-26T16:30:13Z",
-      "pnl_usd": -0.51
+      "t": "2026-12-26T16:30:33Z",
+      "pnl_usd": -0.47
     }
   ],
   "daily_pnl": [],
-  "max_drawdown_pct": -0.5,
+  "max_drawdown_pct": -0.46,
   "daily_pnl_pct": 0.0,
   "activity": [
     {
@@ -148,14 +140,14 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 85.94,
-  "stake_usd": 91.91,
+  "stake_eur": 85.97,
+  "stake_usd": 91.95,
   "stake_pct": 88.1,
   "available_eur": 11.61,
   "available_usd": 12.42,
-  "pnl_eur": -0.48,
-  "pnl_usd": -0.51,
-  "pnl_pct": -0.48,
+  "pnl_eur": -0.44,
+  "pnl_usd": -0.47,
+  "pnl_pct": -0.45,
   "open_count": 4,
   "open_trades": [
     {
@@ -165,11 +157,11 @@
       "stake_eur": 24.03,
       "stake_usd": 25.7,
       "size_eur": 73.05,
-      "size_usd": 78.12,
+      "size_usd": 78.13,
       "entry": 0.12967,
-      "mark": 0.12894,
-      "pnl_eur": -0.43,
-      "pnl_usd": -0.46,
+      "mark": 0.128925,
+      "pnl_eur": -0.42,
+      "pnl_usd": -0.45,
       "pnl_pct": -1.74,
       "stop": 0.12691,
       "take_profit": 0.1345
@@ -178,15 +170,15 @@
       "coin": "HYPE",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 24.43,
-      "stake_usd": 26.13,
-      "size_eur": 73.64,
-      "size_usd": 78.76,
+      "stake_eur": 24.44,
+      "stake_usd": 26.14,
+      "size_eur": 73.66,
+      "size_usd": 78.77,
       "entry": 69.847,
-      "mark": 69.6975,
-      "pnl_eur": -0.16,
-      "pnl_usd": -0.17,
-      "pnl_pct": -0.64,
+      "mark": 69.7125,
+      "pnl_eur": -0.14,
+      "pnl_usd": -0.15,
+      "pnl_pct": -0.58,
       "stop": 68.904,
       "take_profit": 71.496
     },
@@ -194,15 +186,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 24.46,
-      "stake_usd": 26.16,
-      "size_eur": 73.03,
-      "size_usd": 78.1,
+      "stake_eur": 24.48,
+      "stake_usd": 26.18,
+      "size_eur": 73.05,
+      "size_usd": 78.13,
       "entry": 389.48,
-      "mark": 390.415,
-      "pnl_eur": 0.19,
-      "pnl_usd": 0.2,
-      "pnl_pct": 0.79,
+      "mark": 390.62,
+      "pnl_eur": 0.22,
+      "pnl_usd": 0.23,
+      "pnl_pct": 0.89,
       "stop": 379.45,
       "take_profit": 404.52
     },
@@ -210,15 +202,15 @@
       "coin": "USELESS",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 13.02,
+      "stake_eur": 13.01,
       "stake_usd": 13.92,
       "size_eur": 39.08,
-      "size_usd": 41.8,
+      "size_usd": 41.79,
       "entry": 0.12446,
-      "mark": 0.124465,
-      "pnl_eur": -0.02,
-      "pnl_usd": -0.02,
-      "pnl_pct": -0.14,
+      "mark": 0.124425,
+      "pnl_eur": -0.03,
+      "pnl_usd": -0.03,
+      "pnl_pct": -0.19,
       "stop": 0.11947,
       "take_profit": 0.13194
     }
