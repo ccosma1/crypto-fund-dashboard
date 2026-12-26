@@ -1,25 +1,25 @@
 {
-  "updated_utc": "2026-12-26T17:12:32Z",
+  "updated_utc": "2026-12-26T17:12:55Z",
   "status": "Live",
-  "account_eur": 98.66,
-  "account_usd": 105.52,
-  "perps_usd": 105.52,
-  "perps_eur": 98.66,
+  "account_eur": 98.71,
+  "account_usd": 105.57,
+  "perps_usd": 105.57,
+  "perps_eur": 98.71,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": 0.75,
-  "unrealized_eur": 0.7,
+  "unrealized_usd": 0.81,
+  "unrealized_eur": 0.76,
   "account_leverage": 2.63,
   "wins": 0,
   "losses": 0,
   "win_rate_pct": null,
-  "long_usd": 277.97,
+  "long_usd": 278.03,
   "short_usd": 0.0,
-  "notional_usd": 277.98,
-  "btc_price_usd": 49389.5,
-  "btc_equivalent": 0.00213652,
+  "notional_usd": 278.03,
+  "btc_price_usd": 49379.5,
+  "btc_equivalent": 0.00213798,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -47,8 +47,12 @@
       "value_usd": 104.85
     },
     {
-      "t": "2026-12-26T17:12:30Z",
-      "value_usd": 105.52
+      "t": "2026-12-26T17:12:53Z",
+      "value_usd": 105.59
+    },
+    {
+      "t": "2026-12-26T17:12:55Z",
+      "value_usd": 105.57
     }
   ],
   "pnl_curve": [
@@ -65,12 +69,20 @@
       "pnl_usd": 0.01
     },
     {
-      "t": "2026-12-26T17:12:30Z",
-      "pnl_usd": 0.68
+      "t": "2026-12-26T17:12:53Z",
+      "pnl_usd": 0.75
+    },
+    {
+      "t": "2026-12-26T17:12:55Z",
+      "pnl_usd": 0.73
+    },
+    {
+      "t": "2026-12-26T17:12:55Z",
+      "pnl_usd": 0.74
     }
   ],
   "daily_pnl": [],
-  "max_drawdown_pct": 0.0,
+  "max_drawdown_pct": -0.02,
   "daily_pnl_pct": 0.0,
   "activity": [
     {
@@ -140,29 +152,29 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 87.05,
-  "stake_usd": 93.1,
-  "stake_pct": 88.23,
+  "stake_eur": 87.1,
+  "stake_usd": 93.15,
+  "stake_pct": 88.24,
   "available_eur": 11.61,
   "available_usd": 12.42,
-  "pnl_eur": 0.64,
-  "pnl_usd": 0.68,
-  "pnl_pct": 0.65,
+  "pnl_eur": 0.69,
+  "pnl_usd": 0.74,
+  "pnl_pct": 0.7,
   "open_count": 4,
   "open_trades": [
     {
       "coin": "ENA",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 23.78,
-      "stake_usd": 25.43,
+      "stake_eur": 23.77,
+      "stake_usd": 25.42,
       "size_eur": 72.79,
       "size_usd": 77.85,
       "entry": 0.12967,
       "mark": 0.128465,
-      "pnl_eur": -0.68,
+      "pnl_eur": -0.69,
       "pnl_usd": -0.73,
-      "pnl_pct": -2.78,
+      "pnl_pct": -2.8,
       "stop": 0.12691,
       "take_profit": 0.1345
     },
@@ -170,15 +182,15 @@
       "coin": "HYPE",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 24.78,
-      "stake_usd": 26.5,
-      "size_eur": 73.99,
-      "size_usd": 79.13,
+      "stake_eur": 24.76,
+      "stake_usd": 26.48,
+      "size_eur": 73.97,
+      "size_usd": 79.11,
       "entry": 69.847,
-      "mark": 70.032,
-      "pnl_eur": 0.19,
-      "pnl_usd": 0.2,
-      "pnl_pct": 0.77,
+      "mark": 70.0155,
+      "pnl_eur": 0.18,
+      "pnl_usd": 0.19,
+      "pnl_pct": 0.71,
       "stop": 68.904,
       "take_profit": 71.496
     },
@@ -186,15 +198,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 25.45,
-      "stake_usd": 27.22,
-      "size_eur": 74.02,
-      "size_usd": 79.16,
+      "stake_eur": 25.5,
+      "stake_usd": 27.27,
+      "size_eur": 74.07,
+      "size_usd": 79.22,
       "entry": 389.48,
-      "mark": 395.785,
-      "pnl_eur": 1.18,
-      "pnl_usd": 1.27,
-      "pnl_pct": 4.88,
+      "mark": 396.05,
+      "pnl_eur": 1.23,
+      "pnl_usd": 1.32,
+      "pnl_pct": 5.08,
       "stop": 379.45,
       "take_profit": 404.52
     },
@@ -202,15 +214,15 @@
       "coin": "USELESS",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 13.05,
-      "stake_usd": 13.96,
-      "size_eur": 39.12,
-      "size_usd": 41.83,
+      "stake_eur": 13.07,
+      "stake_usd": 13.98,
+      "size_eur": 39.13,
+      "size_usd": 41.85,
       "entry": 0.12446,
-      "mark": 0.12454,
-      "pnl_eur": 0.01,
-      "pnl_usd": 0.01,
-      "pnl_pct": 0.11,
+      "mark": 0.124525,
+      "pnl_eur": 0.03,
+      "pnl_usd": 0.03,
+      "pnl_pct": 0.24,
       "stop": 0.11947,
       "take_profit": 0.13194
     }
