@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-26T20:22:22Z",
+  "updated_utc": "2026-12-26T20:22:43Z",
   "status": "Live",
   "account_eur": 97.72,
   "account_usd": 104.51,
@@ -18,8 +18,8 @@
   "long_usd": 276.96,
   "short_usd": 0.0,
   "notional_usd": 276.96,
-  "btc_price_usd": 49361.5,
-  "btc_equivalent": 0.00211718,
+  "btc_price_usd": 49365.5,
+  "btc_equivalent": 0.00211706,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -51,7 +51,7 @@
       "value_usd": 106.19
     },
     {
-      "t": "2026-12-26T20:22:20Z",
+      "t": "2026-12-26T20:22:42Z",
       "value_usd": 104.51
     }
   ],
@@ -73,7 +73,7 @@
       "pnl_usd": 1.35
     },
     {
-      "t": "2026-12-26T20:22:20Z",
+      "t": "2026-12-26T20:22:42Z",
       "pnl_usd": -0.33
     }
   ],
@@ -148,7 +148,7 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 86.1,
+  "stake_eur": 86.11,
   "stake_usd": 92.09,
   "stake_pct": 88.12,
   "available_eur": 11.61,
@@ -194,15 +194,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 24.84,
-      "stake_usd": 26.57,
-      "size_eur": 73.4,
-      "size_usd": 78.5,
+      "stake_eur": 24.83,
+      "stake_usd": 26.56,
+      "size_eur": 73.39,
+      "size_usd": 78.49,
       "entry": 389.48,
-      "mark": 392.44,
+      "mark": 392.455,
       "pnl_eur": 0.56,
-      "pnl_usd": 0.6,
-      "pnl_pct": 2.32,
+      "pnl_usd": 0.59,
+      "pnl_pct": 2.29,
       "stop": 379.45,
       "take_profit": 404.52
     },
@@ -210,15 +210,15 @@
       "coin": "USELESS",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 13.17,
-      "stake_usd": 14.09,
-      "size_eur": 39.24,
-      "size_usd": 41.97,
+      "stake_eur": 13.18,
+      "stake_usd": 14.1,
+      "size_eur": 39.25,
+      "size_usd": 41.98,
       "entry": 0.12446,
       "mark": 0.124965,
-      "pnl_eur": 0.14,
-      "pnl_usd": 0.15,
-      "pnl_pct": 1.06,
+      "pnl_eur": 0.15,
+      "pnl_usd": 0.16,
+      "pnl_pct": 1.13,
       "stop": 0.11947,
       "take_profit": 0.13194
     }
