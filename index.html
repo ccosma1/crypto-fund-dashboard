@@ -44,7 +44,7 @@
     h1 { margin: 4px 0 0; font-size: 22px; font-weight: 650; letter-spacing: -0.03em; }
     .updated { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
     .head-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-    .pill, .fresh {
+    .fresh {
       margin: 0;
       display: inline-flex;
       align-items: center;
@@ -57,8 +57,6 @@
       font-weight: 700;
       letter-spacing: 0.04em;
     }
-    .pill { color: var(--up); }
-    .pill.halt { color: var(--down); }
     .fresh i { width: 8px; height: 8px; border-radius: 50%; background: var(--up); }
     .fresh.live { color: var(--up); }
     .fresh.live i { animation: pulse 1.8s ease-out infinite; }
@@ -188,14 +186,12 @@
         <p class="updated">Last updated <time id="updated">…</time></p>
       </div>
       <div class="head-meta">
-        <p id="status" class="pill">Loading</p>
         <p id="fresh" class="fresh"><i></i><span>…</span></p>
       </div>
     </header>
     <main id="main"></main>
   </div>
   <script>
-    const statusEl = document.querySelector("#status");
     const freshEl = document.querySelector("#fresh");
     const updatedEl = document.querySelector("#updated");
     const mainEl = document.querySelector("#main");
@@ -264,14 +260,22 @@
     }
     function ns(name) { return document.createElementNS("http://www.w3.org/2000/svg", name); }
 
-    function setFresh(iso) {
+    function setFresh(iso, statusText) {
+      const status = statusText || "";
+      const halted = /halt|stop|offline/i.test(status);
       const stamp = Date.parse(iso || "");
       let cls = "bad";
       let text = "Offline / Stale";
       if (Number.isFinite(stamp)) {
         const mins = (Date.now() - stamp) / 60000;
-        if (mins < 15) { cls = "live"; text = "Live"; }
-        else if (mins <= 60) { cls = "warn"; text = "Stale (" + Math.max(1, Math.round(mins)) + "m ago)"; }
+        if (mins < 15) {
+          cls = halted ? "bad" : "live";
+          text = status || "Live";
+        } else if (mins <= 60) {
+          cls = "warn";
+          text = "Stale (" + Math.max(1, Math.round(mins)) + "m ago)";
+          if (status && !/^live$/i.test(status)) text = status + " · " + text;
+        }
       }
       freshEl.className = "fresh " + cls;
       freshEl.querySelector("span").textContent = text;
@@ -530,9 +534,7 @@
       updatedEl.textContent = when || "—";
       updatedEl.dateTime = data.updated_utc || "";
       const status = safeText(data.status) || "Unknown";
-      statusEl.textContent = status;
-      statusEl.className = /halt|stop|offline/i.test(status) ? "pill halt" : "pill";
-      setFresh(data.updated_utc);
+      setFresh(data.updated_utc, status);
       const rate = eurRate(data);
       const bento = el("div", "bento");
 
@@ -720,8 +722,6 @@
     }
 
     function showError() {
-      statusEl.textContent = "Offline";
-      statusEl.className = "pill halt";
       if (!seen) {
         setFresh("");
         mainEl.replaceChildren(el("p", "empty", "Live account figures aren’t available right now."));
