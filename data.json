@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-26T16:36:52Z",
+  "updated_utc": "2026-12-26T16:37:12Z",
   "status": "Live",
-  "account_eur": 98.09,
+  "account_eur": 98.08,
   "account_usd": 104.9,
   "perps_usd": 104.9,
-  "perps_eur": 98.09,
+  "perps_eur": 98.08,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
@@ -15,11 +15,11 @@
   "wins": 0,
   "losses": 0,
   "win_rate_pct": null,
-  "long_usd": 277.36,
+  "long_usd": 277.35,
   "short_usd": 0.0,
-  "notional_usd": 277.36,
+  "notional_usd": 277.35,
   "btc_price_usd": 49314.5,
-  "btc_equivalent": 0.00212722,
+  "btc_equivalent": 0.00212718,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -47,7 +47,7 @@
       "value_usd": 104.85
     },
     {
-      "t": "2026-12-26T16:36:51Z",
+      "t": "2026-12-26T16:37:11Z",
       "value_usd": 104.9
     }
   ],
@@ -65,12 +65,8 @@
       "pnl_usd": 0.01
     },
     {
-      "t": "2026-12-26T16:36:51Z",
+      "t": "2026-12-26T16:37:11Z",
       "pnl_usd": 0.06
-    },
-    {
-      "t": "2026-12-26T16:36:52Z",
-      "pnl_usd": 0.07
     }
   ],
   "daily_pnl": [],
@@ -150,7 +146,7 @@
   "available_eur": 11.61,
   "available_usd": 12.42,
   "pnl_eur": 0.06,
-  "pnl_usd": 0.07,
+  "pnl_usd": 0.06,
   "pnl_pct": 0.06,
   "open_count": 4,
   "open_trades": [
@@ -163,7 +159,7 @@
       "size_eur": 73.05,
       "size_usd": 78.12,
       "entry": 0.12967,
-      "mark": 0.1289,
+      "mark": 0.128925,
       "pnl_eur": -0.43,
       "pnl_usd": -0.46,
       "pnl_pct": -1.75,
@@ -193,12 +189,12 @@
       "stake_eur": 24.79,
       "stake_usd": 26.51,
       "size_eur": 73.36,
-      "size_usd": 78.46,
+      "size_usd": 78.45,
       "entry": 389.48,
-      "mark": 392.18,
+      "mark": 392.17,
       "pnl_eur": 0.52,
       "pnl_usd": 0.56,
-      "pnl_pct": 2.16,
+      "pnl_pct": 2.15,
       "stop": 379.45,
       "take_profit": 404.52
     },
