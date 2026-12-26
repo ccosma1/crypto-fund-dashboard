@@ -1,25 +1,25 @@
 {
-  "updated_utc": "2026-12-26T16:18:35Z",
+  "updated_utc": "2026-12-26T16:18:56Z",
   "status": "Live",
-  "account_eur": 97.35,
-  "account_usd": 104.12,
-  "perps_usd": 104.12,
-  "perps_eur": 97.35,
+  "account_eur": 97.38,
+  "account_usd": 104.15,
+  "perps_usd": 104.15,
+  "perps_eur": 97.38,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": -0.65,
-  "unrealized_eur": -0.61,
+  "unrealized_usd": -0.62,
+  "unrealized_eur": -0.58,
   "account_leverage": 2.66,
   "wins": 0,
   "losses": 0,
   "win_rate_pct": null,
-  "long_usd": 276.57,
+  "long_usd": 276.61,
   "short_usd": 0.0,
-  "notional_usd": 276.57,
-  "btc_price_usd": 49336.5,
-  "btc_equivalent": 0.00211042,
+  "notional_usd": 276.61,
+  "btc_price_usd": 49346.5,
+  "btc_equivalent": 0.00211064,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -47,12 +47,12 @@
       "value_usd": 104.85
     },
     {
-      "t": "2026-12-26T16:18:34Z",
-      "value_usd": 104.13
+      "t": "2026-12-26T16:18:55Z",
+      "value_usd": 104.16
     },
     {
-      "t": "2026-12-26T16:18:35Z",
-      "value_usd": 104.12
+      "t": "2026-12-26T16:18:56Z",
+      "value_usd": 104.15
     }
   ],
   "pnl_curve": [
@@ -69,16 +69,20 @@
       "pnl_usd": 0.01
     },
     {
-      "t": "2026-12-26T16:18:34Z",
-      "pnl_usd": -0.71
+      "t": "2026-12-26T16:18:55Z",
+      "pnl_usd": -0.68
     },
     {
-      "t": "2026-12-26T16:18:35Z",
-      "pnl_usd": -0.72
+      "t": "2026-12-26T16:18:56Z",
+      "pnl_usd": -0.69
+    },
+    {
+      "t": "2026-12-26T16:18:56Z",
+      "pnl_usd": -0.68
     }
   ],
   "daily_pnl": [],
-  "max_drawdown_pct": -0.7,
+  "max_drawdown_pct": -0.67,
   "daily_pnl_pct": 0.0,
   "activity": [
     {
@@ -148,14 +152,14 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 85.74,
-  "stake_usd": 91.7,
-  "stake_pct": 88.07,
+  "stake_eur": 85.77,
+  "stake_usd": 91.73,
+  "stake_pct": 88.08,
   "available_eur": 11.61,
   "available_usd": 12.42,
-  "pnl_eur": -0.67,
-  "pnl_usd": -0.72,
-  "pnl_pct": -0.68,
+  "pnl_eur": -0.64,
+  "pnl_usd": -0.68,
+  "pnl_pct": -0.65,
   "open_count": 4,
   "open_trades": [
     {
@@ -167,7 +171,7 @@
       "size_eur": 73.04,
       "size_usd": 78.12,
       "entry": 0.12967,
-      "mark": 0.128905,
+      "mark": 0.12893,
       "pnl_eur": -0.43,
       "pnl_usd": -0.46,
       "pnl_pct": -1.76,
@@ -179,14 +183,14 @@
       "side": "Long",
       "leverage": 3,
       "stake_eur": 24.49,
-      "stake_usd": 26.19,
+      "stake_usd": 26.2,
       "size_eur": 73.7,
-      "size_usd": 78.82,
+      "size_usd": 78.83,
       "entry": 69.847,
-      "mark": 69.7515,
-      "pnl_eur": -0.1,
-      "pnl_usd": -0.11,
-      "pnl_pct": -0.41,
+      "mark": 69.7575,
+      "pnl_eur": -0.09,
+      "pnl_usd": -0.1,
+      "pnl_pct": -0.38,
       "stop": 68.904,
       "take_profit": 71.496
     },
@@ -194,15 +198,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 24.42,
-      "stake_usd": 26.12,
-      "size_eur": 72.99,
-      "size_usd": 78.06,
+      "stake_eur": 24.43,
+      "stake_usd": 26.13,
+      "size_eur": 73.0,
+      "size_usd": 78.07,
       "entry": 389.48,
-      "mark": 390.175,
-      "pnl_eur": 0.15,
-      "pnl_usd": 0.16,
-      "pnl_pct": 0.63,
+      "mark": 390.26,
+      "pnl_eur": 0.16,
+      "pnl_usd": 0.17,
+      "pnl_pct": 0.67,
       "stop": 379.45,
       "take_profit": 404.52
     },
@@ -210,15 +214,15 @@
       "coin": "USELESS",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 12.81,
-      "stake_usd": 13.7,
-      "size_eur": 38.87,
-      "size_usd": 41.57,
+      "stake_eur": 12.82,
+      "stake_usd": 13.72,
+      "size_eur": 38.89,
+      "size_usd": 41.59,
       "entry": 0.12446,
-      "mark": 0.12375,
-      "pnl_eur": -0.23,
-      "pnl_usd": -0.24,
-      "pnl_pct": -1.75,
+      "mark": 0.12376,
+      "pnl_eur": -0.21,
+      "pnl_usd": -0.23,
+      "pnl_pct": -1.64,
       "stop": 0.11947,
       "take_profit": 0.13194
     }
