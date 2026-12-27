@@ -151,7 +151,9 @@
       box-shadow: 0 0 0 4px rgba(0, 217, 245, 0.18);
     }
     .range .entry { width: 2px; height: 16px; top: 1px; margin-left: -1px; border-radius: 1px; background: var(--ink); box-shadow: none; }
+    .range .liq { position: absolute; top: 1px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: var(--amber); }
     .range-labels { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .act + .act { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
     .act p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
     .empty { margin: 0; color: var(--muted); }
@@ -204,14 +206,19 @@
       </div>
       <div class="head-meta">
         <p id="fresh" class="fresh"><i></i><span>…</span></p>
+        <p id="api" class="fresh warn"><i></i><span>Snapshot</span></p>
       </div>
     </header>
     <main id="main"></main>
   </div>
   <script>
     const freshEl = document.querySelector("#fresh");
+    const apiEl = document.querySelector("#api");
     const updatedEl = document.querySelector("#updated");
     const mainEl = document.querySelector("#main");
+    const HL_INFO = "https://api.hyperliquid.xyz/info";
+    const HL_USER = "0x30ec6B30732731F2c0800385c8245e5CaD6ae8E0";
+    const MAX_SLOTS = 6;
     const SHOW = 4;
     const expanded = { open: false, closed: false, activity: false };
     let seen = false;
@@ -485,23 +492,37 @@
     }
 
     function rangeBar(trade) {
-      if (![trade.stop, trade.entry, trade.mark, trade.take_profit].every(isNum)) return null;
-      const lo = Math.min(trade.stop, trade.take_profit, trade.entry, trade.mark);
-      const hi = Math.max(trade.stop, trade.take_profit, trade.entry, trade.mark);
+      const points = [trade.stop, trade.entry, trade.mark, trade.take_profit, trade.liquidation].filter(isNum);
+      if (!isNum(trade.mark) || points.length < 2) return null;
+      const lo = Math.min.apply(null, points);
+      const hi = Math.max.apply(null, points);
       const span = hi - lo || 1;
       const at = function (value) { return ((value - lo) / span) * 100; };
       const box = el("div");
       const range = el("div", "range");
       range.append(el("div", "range-line"));
-      const entry = el("i", "entry");
-      entry.style.left = at(trade.entry) + "%";
+      if (isNum(trade.entry)) {
+        const entry = el("i", "entry");
+        entry.style.left = at(trade.entry) + "%";
+        range.append(entry);
+      }
+      if (isNum(trade.liquidation)) {
+        const liq = el("i", "liq");
+        liq.style.left = at(trade.liquidation) + "%";
+        range.append(liq);
+      }
       const mark = el("i", "mark");
       mark.style.left = at(trade.mark) + "%";
-      range.append(entry, mark);
+      range.append(mark);
       const labels = el("div", "range-labels num");
-      const left = trade.stop <= trade.take_profit ? "SL " + price(trade.stop) : "TP " + price(trade.take_profit);
-      const right = trade.stop <= trade.take_profit ? "TP " + price(trade.take_profit) : "SL " + price(trade.stop);
-      labels.append(el("span", "", left), el("span", "", "Entry " + price(trade.entry)), el("span", "", right));
+      function chip(name, value) {
+        if (!isNum(value) || !trade.mark) return;
+        const dist = (value - trade.mark) / trade.mark * 100;
+        labels.append(el("span", "", name + " " + price(value) + " · " + Math.abs(dist).toFixed(1) + "%"));
+      }
+      chip("SL", trade.stop);
+      chip("Liq", trade.liquidation);
+      chip("TP", trade.take_profit);
       box.append(range, labels);
       return box;
     }
@@ -577,6 +598,101 @@
       return btn;
     }
 
+    function distanceText(mark, target) {
+      if (!isNum(mark) || !isNum(target) || mark === 0) return "";
+      const dist = (target - mark) / mark * 100;
+      return Math.abs(dist).toFixed(1) + "% " + (dist > 0 ? "above" : dist < 0 ? "below" : "at mark");
+    }
+    function profitFactorText(data) {
+      if (isNum(data.profit_factor)) return "PF " + data.profit_factor.toFixed(2);
+      if ((data.wins || 0) > 0 && !(data.losses || 0)) return "PF ∞";
+      return "PF —";
+    }
+    function metricCard(label, value, sub) {
+      const box = card();
+      box.append(el("p", "k", label));
+      const node = el("p", "hero-value num", value);
+      node.style.fontSize = "26px";
+      box.append(node);
+      if (sub) box.append(el("p", "sub num", sub));
+      return box;
+    }
+    function marginCard(data) {
+      const box = card();
+      const used = data.stake_usd;
+      const free = data.available_usd;
+      const equity = data.account_usd;
+      const usedPct = isNum(data.stake_pct) ? data.stake_pct : (isNum(used) && isNum(equity) && equity ? used / equity * 100 : null);
+      const freePct = isNum(free) && isNum(equity) && equity ? free / equity * 100 : null;
+      box.append(el("p", "k", "Margin"));
+      const value = el("p", "hero-value num", money(used, "$", false));
+      value.style.fontSize = "26px";
+      box.append(value);
+      box.append(el("p", "sub num", money(free, "$", false) + " free"));
+      const bar = el("div", "split-bar");
+      const total = (Number(used) || 0) + (Number(free) || 0);
+      if (total > 0) {
+        const usedBar = el("i", "used");
+        usedBar.style.width = ((Number(used) || 0) / total * 100) + "%";
+        bar.append(usedBar);
+      }
+      box.append(bar);
+      const bits = [];
+      if (isNum(usedPct)) bits.push(usedPct.toFixed(1) + "% used");
+      if (isNum(freePct)) bits.push(freePct.toFixed(1) + "% free");
+      box.append(el("p", "note", (bits.join(" · ") || "—") + " of equity"));
+      return box;
+    }
+    function fundingLine(n) {
+      if (!isNum(n)) return "Funding —";
+      if (n > 0) return "Funding " + money(n, "$", true) + " received";
+      if (n < 0) return "Funding " + money(n, "$", true) + " paid";
+      return "Funding $0.00";
+    }
+    function feeLine(n) {
+      if (!isNum(n)) return "Fees —";
+      if (n < 0) return "Fees " + money(Math.abs(n), "$", false) + " rebate";
+      return "Fees " + money(n, "$", false) + " paid";
+    }
+    function fundingCard(data) {
+      const box = card();
+      box.append(el("p", "k", "Funding & fees"));
+      const value = el("p", "hero-value num " + tone(data.funding_usd), isNum(data.funding_usd) ? money(data.funding_usd, "$", true) : "—");
+      value.style.fontSize = "26px";
+      box.append(value);
+      box.append(el("p", "sub num", fundingLine(data.funding_usd)));
+      box.append(el("p", "sub num", feeLine(data.fees_usd)));
+      box.append(el("p", "sub num " + tone(data.gross_pnl_usd), "Gross " + money(data.gross_pnl_usd, "$", true)));
+      box.append(el("p", "note", "Gross is closed price PnL. Funding and fees are outside it. Positive funding was received. Hyperliquid cumFunding.sinceOpen is the opposite sign."));
+      return box;
+    }
+    function groupKey(fill) {
+      const coin = String((fill && (fill.coin || "")) || "");
+      const oid = Number(fill && fill.oid);
+      if (Number.isFinite(oid) && oid > 0 && Math.abs(oid - Math.floor(oid)) < 1e-6) return "oid:" + coin + ":" + Math.floor(oid);
+      const dir = String((fill && fill.dir) || (fill && fill.side) || "");
+      const stamp = Number(fill && (fill.time_ms != null ? fill.time_ms : fill.time)) || 0;
+      return "time:" + coin + ":" + dir + ":" + Math.floor(stamp / 5000);
+    }
+    function groupClientFills(rows) {
+      const raw = (rows || []).some(function (row) { return row && (row.oid != null || row.time_ms != null); });
+      if (!raw) return rows || [];
+      const groups = new Map();
+      (rows || []).forEach(function (row) {
+        const key = groupKey(row);
+        const bucket = groups.get(key);
+        if (bucket) bucket.push(row);
+        else groups.set(key, [row]);
+      });
+      const trades = [];
+      groups.forEach(function (parts) {
+        const pnl = parts.reduce(function (sum, row) { return sum + (Number(row.closedPnl != null ? row.closedPnl : row.pnl_usd) || 0); }, 0);
+        const latest = parts.slice().sort(function (a, b) { return (Number(b.time_ms || b.time) || 0) - (Number(a.time_ms || a.time) || 0); })[0];
+        trades.push(Object.assign({}, latest, { pnl_usd: Math.round(pnl * 100) / 100 }));
+      });
+      return trades;
+    }
+
     function render(data) {
       lastData = data;
       const when = berlin(data.updated_utc);
@@ -610,25 +726,38 @@
       hero.append(heroGrid);
       bento.append(hero);
 
-      [["Perps", "perps"], ["Spot", "spot"], ["Staked", "staked"], ["Trading PnL", "pnl"]].forEach(function (item) {
-        const box = card("c3");
-        const signed = item[1] === "pnl";
-        box.append(el("p", "k", item[0]));
-        const value = el("p", "hero-value num " + (signed ? tone(data.pnl_usd) : ""), money(data[item[1] + "_usd"], "$", signed));
-        value.style.fontSize = "26px";
-        box.append(value);
-        let sub = money(data[item[1] + "_eur"], "€", signed);
-        if (item[1] === "pnl") {
-          sub += " · " + pct(data.pnl_pct);
-          const decided = (data.wins || 0) + (data.losses || 0);
-          box.append(el("p", "sub num", sub));
-          box.append(el("p", "note", (decided ? (isNum(data.win_rate_pct) ? data.win_rate_pct.toFixed(1) + "% win rate" : "— win rate") : "No closed trades yet") + " · " + decided + (decided === 1 ? " trade" : " trades")));
-          box.append(el("p", "note num", "Net deposited " + money(data.net_deposited_usd, "$", false)));
-        } else {
-          box.append(el("p", "sub num", sub));
-        }
-        bento.append(box);
-      });
+      const metrics = el("section", "c12 metric-row");
+      metrics.append(metricCard("Perps", money(data.perps_usd, "$", false), money(data.perps_eur, "€", false)));
+      const slotsMax = isNum(data.max_slots) && data.max_slots > 0 ? data.max_slots : MAX_SLOTS;
+      const slotsUsed = isNum(data.open_count) ? data.open_count : (Array.isArray(data.open_trades) ? data.open_trades.length : 0);
+      const slotCard = card();
+      slotCard.append(el("p", "k", "Open slots"));
+      const slotValue = el("p", "hero-value num", slotsUsed + " / " + slotsMax);
+      slotValue.style.fontSize = "26px";
+      slotCard.append(slotValue);
+      const slotTrack = el("div", "track");
+      const slotFill = el("span");
+      slotFill.style.width = Math.min(100, (slotsUsed / slotsMax) * 100) + "%";
+      slotTrack.append(slotFill);
+      slotCard.append(slotTrack);
+      slotCard.append(el("p", "sub", Math.max(0, slotsMax - slotsUsed) + " free"));
+      metrics.append(slotCard);
+      metrics.append(marginCard(data));
+      metrics.append(fundingCard(data));
+      const pnlCard = card();
+      pnlCard.append(el("p", "k", "Trading PnL"));
+      const pnlValue = el("p", "hero-value num " + tone(data.pnl_usd), money(data.pnl_usd, "$", true));
+      pnlValue.style.fontSize = "26px";
+      pnlCard.append(pnlValue);
+      pnlCard.append(el("p", "sub num", money(data.pnl_eur, "€", true) + " · " + pct(data.pnl_pct)));
+      const tradeCount = (data.wins || 0) + (data.losses || 0);
+      const winLine = tradeCount
+        ? (isNum(data.win_rate_pct) ? data.win_rate_pct.toFixed(1) + "% win rate" : "— win rate") + " · " + profitFactorText(data) + " · " + tradeCount + (tradeCount === 1 ? " trade" : " trades")
+        : "No closed trades yet";
+      pnlCard.append(el("p", "note", winLine));
+      pnlCard.append(el("p", "note num", "Net deposited " + money(data.net_deposited_usd, "$", false)));
+      metrics.append(pnlCard);
+      bento.append(metrics);
 
       const charts = card("c8");
       charts.append(el("p", "k", "Account value"));
@@ -697,22 +826,22 @@
         const top = el("div", "trade-top");
         top.append(el("h3", "", safeText(trade.coin) || "—"));
         const meta = el("div");
-        if (trade.side === "Long" || trade.side === "Short") meta.append(el("span", "side " + trade.side.toLowerCase(), trade.side));
+        if (trade.side === "Long" || trade.side === "Short") meta.append(el("span", "side " + trade.side.toLowerCase(), trade.side === "Long" ? "LONG" : "SHORT"));
         if (isNum(trade.leverage)) meta.append(el("span", "lev", "  " + trade.leverage + "×"));
         top.append(meta);
         box.append(top);
         const call = el("div", "stake-call");
-        call.append(el("p", "k", "Margin at stake"), el("p", "v num", money(trade.stake_usd, "$", false)), el("p", "sub num", money(trade.stake_eur, "€", false)));
+        call.append(el("p", "k", "Notional"), el("p", "v num", money(trade.size_usd, "$", false)), el("p", "sub num", "Margin " + money(trade.stake_usd, "$", false)));
         box.append(call);
         const visual = rangeBar(trade);
         if (visual) box.append(visual);
         const facts = el("dl");
-        [["Size", money(trade.size_usd, "$", false), money(trade.size_eur, "€", false)],
-          ["Entry", price(trade.entry), ""],
-          ["Current", price(trade.mark), ""],
+        [["Entry", price(trade.entry), ""],
+          ["Mark", price(trade.mark), ""],
           ["Unrealized", money(trade.pnl_usd, "$", true), pct(trade.pnl_pct)],
-          ["Stop-loss", price(trade.stop), ""],
-          ["Take-profit", price(trade.take_profit), ""]
+          ["Stop-loss", price(trade.stop), distanceText(trade.mark, trade.stop)],
+          ["Take-profit", price(trade.take_profit), distanceText(trade.mark, trade.take_profit)],
+          ["Liquidation", price(trade.liquidation), distanceText(trade.mark, trade.liquidation)]
         ].forEach(function (row) {
           const cell = el("div");
           cell.append(el("dt", "", row[0]));
@@ -737,7 +866,7 @@
       side.append(dailyCard);
       const closedCard = card();
       closedCard.append(el("h2", "", "Closed trades"));
-      const closed = Array.isArray(data.closed_trades) ? data.closed_trades : [];
+      const closed = groupClientFills(Array.isArray(data.closed_trades) ? data.closed_trades : []);
       if (!closed.length) closedCard.append(el("p", "empty", "No closed trades yet."));
       visibleRows(closed, "closed").forEach(function (trade) {
         const row = el("div", "act");
@@ -783,18 +912,159 @@
         mainEl.replaceChildren(el("p", "empty", "Live account figures aren’t available right now."));
       }
     }
+    let snapshot = null;
+    let liveRaw = null;
+
+    function setApiPill(ok) {
+      apiEl.className = "fresh " + (ok ? "live" : "warn");
+      apiEl.querySelector("span").textContent = ok ? "Live API" : "Snapshot";
+    }
+    function num(value) {
+      if (typeof value === "number") return Number.isFinite(value) ? value : null;
+      if (typeof value !== "string" || !value.trim()) return null;
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+    function round2(n) {
+      return isNum(n) ? Math.round(n * 100) / 100 : null;
+    }
+    function triggerPrices(coin, orders) {
+      let stop = null;
+      let take = null;
+      (orders || []).forEach(function (order) {
+        if (!order || order.coin !== coin) return;
+        const kind = String(order.orderType || "").toLowerCase();
+        const protective = kind.indexOf("stop") >= 0 || kind.indexOf("take") >= 0;
+        if (!protective && !(order.reduceOnly && order.isPositionTpsl)) return;
+        const price = num(order.triggerPx);
+        const limit = num(order.limitPx);
+        const level = price == null ? limit : price;
+        if (level == null) return;
+        if (kind.indexOf("stop") >= 0 && stop == null) stop = level;
+        else if (kind.indexOf("take") >= 0 && take == null) take = level;
+      });
+      return { stop: stop, take: take };
+    }
+    function mapLivePositions(rawList, mids, orders, rate) {
+      const out = [];
+      (rawList || []).forEach(function (raw) {
+        const position = raw && raw.position ? raw.position : raw;
+        if (!position) return;
+        const szi = num(position.szi);
+        if (!isNum(szi) || szi === 0) return;
+        const coin = position.coin;
+        const notional = Math.abs(num(position.positionValue) || 0);
+        const mid = mids ? num(mids[coin]) : null;
+        const mark = mid == null && szi ? notional / Math.abs(szi) : mid;
+        const triggers = triggerPrices(coin, orders);
+        const leverage = position.leverage && position.leverage.value != null ? num(position.leverage.value) : num(position.leverage);
+        const upnl = num(position.unrealizedPnl);
+        const roe = num(position.returnOnEquity);
+        const margin = num(position.marginUsed);
+        out.push({
+          coin: safeText(coin) || coin,
+          side: szi > 0 ? "Long" : "Short",
+          leverage: leverage,
+          stake_usd: round2(margin),
+          stake_eur: rate == null || margin == null ? null : round2(margin * rate),
+          size_usd: round2(notional),
+          size_eur: rate == null ? null : round2(notional * rate),
+          entry: num(position.entryPx),
+          mark: mark,
+          pnl_usd: round2(upnl),
+          pnl_eur: rate == null || upnl == null ? null : round2(upnl * rate),
+          pnl_pct: roe == null ? null : round2(roe * 100),
+          stop: triggers.stop,
+          take_profit: triggers.take,
+          liquidation: num(position.liquidationPx)
+        });
+      });
+      return out;
+    }
+    function overlayLive(base, perp, orders, mids) {
+      const margin = (perp && perp.marginSummary) || {};
+      const account = num(margin.accountValue);
+      const used = num(margin.totalMarginUsed) || 0;
+      const free = num(perp && perp.withdrawable);
+      const notional = num(margin.totalNtlPos);
+      const rate = eurRate(base);
+      const positions = mapLivePositions(perp && perp.assetPositions, mids || {}, orders || [], rate);
+      const btc = mids ? num(mids.BTC) : null;
+      const unrealized = positions.reduce(function (sum, trade) { return sum + (trade.pnl_usd || 0); }, 0);
+      const longUsd = positions.reduce(function (sum, trade) { return sum + (trade.side === "Long" ? trade.size_usd || 0 : 0); }, 0);
+      const shortUsd = positions.reduce(function (sum, trade) { return sum + (trade.side === "Short" ? trade.size_usd || 0 : 0); }, 0);
+      const next = Object.assign({}, base, {
+        account_usd: account == null ? base.account_usd : round2(account),
+        account_eur: account == null || rate == null ? base.account_eur : round2(account * rate),
+        perps_usd: account == null ? base.perps_usd : round2(account),
+        perps_eur: account == null || rate == null ? base.perps_eur : round2(account * rate),
+        unrealized_usd: round2(unrealized),
+        unrealized_eur: rate == null ? base.unrealized_eur : round2(unrealized * rate),
+        account_leverage: account ? Math.round((notional || 0) / account * 100) / 100 : 0,
+        stake_usd: round2(used),
+        stake_eur: rate == null ? base.stake_eur : round2(used * rate),
+        stake_pct: account ? round2(used / account * 100) : 0,
+        available_usd: free == null ? base.available_usd : round2(free),
+        available_eur: free == null || rate == null ? base.available_eur : round2(free * rate),
+        long_usd: round2(longUsd),
+        short_usd: round2(shortUsd),
+        notional_usd: notional == null ? round2(longUsd + shortUsd) : round2(notional),
+        btc_price_usd: btc == null ? base.btc_price_usd : btc,
+        btc_equivalent: btc && account ? Math.round(account / btc * 1e8) / 1e8 : base.btc_equivalent,
+        open_count: positions.length,
+        open_trades: positions,
+        max_slots: base.max_slots || MAX_SLOTS
+      });
+      if (isNum(next.net_deposited_usd) && isNum(next.account_usd)) {
+        next.pnl_usd = round2(next.account_usd - next.net_deposited_usd);
+        next.pnl_pct = next.net_deposited_usd ? round2(next.pnl_usd / next.net_deposited_usd * 100) : 0;
+        next.pnl_eur = rate == null ? base.pnl_eur : round2(next.pnl_usd * rate);
+      }
+      return next;
+    }
+    function present() {
+      if (!snapshot) return;
+      render(liveRaw ? overlayLive(snapshot, liveRaw.perp, liveRaw.orders, liveRaw.mids) : snapshot);
+    }
+    async function hlInfo(body) {
+      const res = await fetch(HL_INFO, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error("status");
+      return res.json();
+    }
     async function tick() {
       try {
         const res = await fetch("data.json?v=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("status");
-        render(await res.json());
+        snapshot = await res.json();
         seen = true;
+        present();
       } catch (err) {
         showError();
       }
     }
-    tick();
+    async function pollLive() {
+      if (!snapshot) return;
+      try {
+        const perp = await hlInfo({ type: "clearinghouseState", user: HL_USER });
+        const orders = await hlInfo({ type: "frontendOpenOrders", user: HL_USER });
+        const mids = await hlInfo({ type: "allMids" });
+        if (!perp || typeof perp !== "object" || !mids || typeof mids !== "object") throw new Error("shape");
+        liveRaw = { perp: perp, orders: Array.isArray(orders) ? orders : [], mids: mids };
+        setApiPill(true);
+        present();
+      } catch (err) {
+        liveRaw = null;
+        setApiPill(false);
+        if (snapshot) present();
+      }
+    }
+    tick().then(pollLive);
     setInterval(tick, 30000);
+    setInterval(pollLive, 20000);
   </script>
 </body>
 </html>
