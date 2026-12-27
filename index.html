@@ -223,14 +223,12 @@
       </div>
       <div class="head-meta">
         <p id="fresh" class="fresh"><i></i><span>…</span></p>
-        <p id="api" class="fresh warn"><i></i><span>Snapshot</span></p>
       </div>
     </header>
     <main id="main"></main>
   </div>
   <script>
     const freshEl = document.querySelector("#fresh");
-    const apiEl = document.querySelector("#api");
     const updatedEl = document.querySelector("#updated");
     const mainEl = document.querySelector("#main");
     const HL_INFO = "https://api.hyperliquid.xyz/info";
@@ -240,6 +238,9 @@
     const expanded = { open: false, closed: false, activity: false };
     let seen = false;
     let lastData = null;
+    let freshIso = "";
+    let freshStatus = "";
+    let apiLive = null;
 
     function isNum(n) { return typeof n === "number" && Number.isFinite(n); }
     function safeText(s) {
@@ -305,24 +306,47 @@
     function ns(name) { return document.createElementNS("http://www.w3.org/2000/svg", name); }
 
     function setFresh(iso, statusText) {
-      const status = statusText || "";
+      freshIso = iso || "";
+      freshStatus = statusText || "";
+      paintStatus();
+    }
+    function setApiPill(ok) {
+      apiLive = !!ok;
+      paintStatus();
+    }
+    function paintStatus() {
+      const status = freshStatus;
       const halted = /halt|stop|offline/i.test(status);
-      const stamp = Date.parse(iso || "");
+      const stamp = Date.parse(freshIso);
+      const mins = Number.isFinite(stamp) ? (Date.now() - stamp) / 60000 : null;
       let cls = "bad";
-      let text = "Offline / Stale";
-      if (Number.isFinite(stamp)) {
-        const mins = (Date.now() - stamp) / 60000;
-        if (mins < 15) {
-          cls = halted ? "bad" : "live";
-          text = status || "Live";
-        } else if (mins <= 60) {
-          cls = "warn";
-          text = "Stale (" + Math.max(1, Math.round(mins)) + "m ago)";
-          if (status && !/^live$/i.test(status)) text = status + " · " + text;
-        }
+      let text = "Offline";
+      let title = "Account figures are unavailable";
+      if (apiLive === true && !halted) {
+        cls = "live";
+        text = "Live";
+        title = "Prices are updating from Hyperliquid";
+      } else if (mins != null && mins < 15 && halted) {
+        cls = "bad";
+        text = status || "Offline";
+        title = status;
+      } else if (mins != null && mins < 15 && apiLive === false) {
+        cls = "warn";
+        text = "Snapshot";
+        title = "Hyperliquid did not answer. Showing the saved snapshot.";
+      } else if (mins != null && mins < 15) {
+        cls = "live";
+        text = status || "Live";
+        title = "Saved snapshot";
+      } else if (mins != null && mins <= 60) {
+        cls = "warn";
+        text = "Stale (" + Math.max(1, Math.round(mins)) + "m ago)";
+        if (status && !/^live$/i.test(status)) text = status + " · " + text;
+        title = "Saved snapshot is " + Math.max(1, Math.round(mins)) + " minutes old";
       }
       freshEl.className = "fresh " + cls;
       freshEl.querySelector("span").textContent = text;
+      freshEl.title = title;
     }
 
     function lineChart(points, options) {
@@ -939,10 +963,6 @@
     let snapshot = null;
     let liveRaw = null;
 
-    function setApiPill(ok) {
-      apiEl.className = "fresh " + (ok ? "live" : "warn");
-      apiEl.querySelector("span").textContent = ok ? "Live API" : "Snapshot";
-    }
     function num(value) {
       if (typeof value === "number") return Number.isFinite(value) ? value : null;
       if (typeof value !== "string" || !value.trim()) return null;
