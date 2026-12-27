@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-27T20:21:46Z",
+  "updated_utc": "2026-12-27T20:26:47Z",
   "status": "Live",
-  "account_eur": 97.31,
-  "account_usd": 104.08,
-  "perps_usd": 104.08,
-  "perps_eur": 97.31,
+  "account_eur": 97.48,
+  "account_usd": 104.25,
+  "perps_usd": 104.25,
+  "perps_eur": 97.48,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": 0.81,
-  "unrealized_eur": 0.76,
+  "unrealized_usd": 0.99,
+  "unrealized_eur": 0.93,
   "account_leverage": 1.77,
   "wins": 1,
   "losses": 2,
@@ -20,11 +20,11 @@
   "funding_usd": 0.13,
   "fees_usd": 0.19,
   "max_slots": 6,
-  "long_usd": 184.02,
+  "long_usd": 184.19,
   "short_usd": 0.0,
-  "notional_usd": 184.02,
-  "btc_price_usd": 50135.5,
-  "btc_equivalent": 0.00207593,
+  "notional_usd": 184.19,
+  "btc_price_usd": 50159.5,
+  "btc_equivalent": 0.00207836,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -104,12 +104,12 @@
       "value_usd": 104.2
     },
     {
-      "t": "2026-12-27T20:21:45Z",
-      "value_usd": 104.01
+      "t": "2026-12-27T20:26:46Z",
+      "value_usd": 104.23
     },
     {
-      "t": "2026-12-27T20:21:46Z",
-      "value_usd": 104.08
+      "t": "2026-12-27T20:26:47Z",
+      "value_usd": 104.25
     }
   ],
   "pnl_curve": [
@@ -178,12 +178,12 @@
       "pnl_usd": -0.64
     },
     {
-      "t": "2026-12-27T20:21:45Z",
-      "pnl_usd": -0.83
+      "t": "2026-12-27T20:26:46Z",
+      "pnl_usd": -0.61
     },
     {
-      "t": "2026-12-27T20:21:46Z",
-      "pnl_usd": -0.76
+      "t": "2026-12-27T20:26:47Z",
+      "pnl_usd": -0.59
     }
   ],
   "daily_pnl": [
@@ -332,14 +332,14 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 57.98,
-  "stake_usd": 62.01,
-  "stake_pct": 59.58,
+  "stake_eur": 58.14,
+  "stake_usd": 62.18,
+  "stake_pct": 59.65,
   "available_eur": 39.33,
   "available_usd": 42.06,
-  "pnl_eur": -0.71,
-  "pnl_usd": -0.76,
-  "pnl_pct": -0.72,
+  "pnl_eur": -0.55,
+  "pnl_usd": -0.59,
+  "pnl_pct": -0.56,
   "open_count": 4,
   "open_trades": [
     {
@@ -351,7 +351,7 @@
       "size_eur": 13.65,
       "size_usd": 14.6,
       "entry": 0.004234,
-      "mark": 0.004188,
+      "mark": 0.004187,
       "pnl_eur": -0.15,
       "pnl_usd": -0.16,
       "pnl_pct": -3.33,
@@ -363,15 +363,15 @@
       "coin": "LIT",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 14.7,
-      "stake_usd": 15.73,
-      "size_eur": 45.09,
-      "size_usd": 48.22,
+      "stake_eur": 14.8,
+      "stake_usd": 15.83,
+      "size_eur": 45.19,
+      "size_usd": 48.33,
       "entry": 2.707,
-      "mark": 2.67875,
-      "pnl_eur": -0.47,
-      "pnl_usd": -0.51,
-      "pnl_pct": -3.13,
+      "mark": 2.6861,
+      "pnl_eur": -0.37,
+      "pnl_usd": -0.4,
+      "pnl_pct": -2.46,
       "stop": 2.6284,
       "take_profit": 2.8285,
       "liquidation": 2.00571136
@@ -380,15 +380,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 26.8,
-      "stake_usd": 28.66,
-      "size_eur": 75.33,
-      "size_usd": 80.57,
+      "stake_eur": 26.9,
+      "stake_usd": 28.76,
+      "size_eur": 75.43,
+      "size_usd": 80.67,
       "entry": 389.48,
-      "mark": 402.81,
-      "pnl_eur": 2.5,
-      "pnl_usd": 2.67,
-      "pnl_pct": 10.3,
+      "mark": 403.335,
+      "pnl_eur": 2.6,
+      "pnl_usd": 2.78,
+      "pnl_pct": 10.7,
       "stop": 379.45,
       "take_profit": 404.52,
       "liquidation": 288.38405556
@@ -397,15 +397,15 @@
       "coin": "USELESS",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 11.89,
-      "stake_usd": 12.72,
-      "size_eur": 37.99,
-      "size_usd": 40.63,
+      "stake_eur": 11.85,
+      "stake_usd": 12.68,
+      "size_eur": 37.95,
+      "size_usd": 40.59,
       "entry": 0.12446,
-      "mark": 0.120905,
-      "pnl_eur": -1.11,
-      "pnl_usd": -1.19,
-      "pnl_pct": -8.51,
+      "mark": 0.12084,
+      "pnl_eur": -1.15,
+      "pnl_usd": -1.23,
+      "pnl_pct": -8.8,
       "stop": 0.11947,
       "take_profit": 0.13194,
       "liquidation": 0.09969956
