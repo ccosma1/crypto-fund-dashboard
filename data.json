@@ -1,30 +1,30 @@
 {
-  "updated_utc": "2026-12-27T22:51:44Z",
+  "updated_utc": "2026-12-27T22:52:44Z",
   "status": "Live",
-  "account_eur": 95.97,
-  "account_usd": 102.64,
-  "perps_usd": 102.64,
-  "perps_eur": 95.97,
+  "account_eur": 95.99,
+  "account_usd": 102.66,
+  "perps_usd": 102.66,
+  "perps_eur": 95.99,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": -0.41,
-  "unrealized_eur": -0.38,
-  "account_leverage": 0.62,
+  "unrealized_usd": -0.38,
+  "unrealized_eur": -0.36,
+  "account_leverage": 2.21,
   "wins": 2,
   "losses": 4,
   "win_rate_pct": 33.3,
   "profit_factor": 0.73,
   "gross_pnl_usd": -1.64,
   "funding_usd": 0.14,
-  "fees_usd": 0.29,
+  "fees_usd": 0.31,
   "max_slots": 6,
-  "long_usd": 63.98,
-  "short_usd": 0.0,
-  "notional_usd": 63.97,
-  "btc_price_usd": 49494.5,
-  "btc_equivalent": 0.00207382,
+  "long_usd": 64.01,
+  "short_usd": 162.54,
+  "notional_usd": 226.55,
+  "btc_price_usd": 49507.5,
+  "btc_equivalent": 0.00207358,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -108,12 +108,12 @@
       "value_usd": 102.68
     },
     {
-      "t": "2026-12-27T22:51:43Z",
-      "value_usd": 102.65
+      "t": "2026-12-27T22:52:42Z",
+      "value_usd": 102.7
     },
     {
-      "t": "2026-12-27T22:51:44Z",
-      "value_usd": 102.64
+      "t": "2026-12-27T22:52:44Z",
+      "value_usd": 102.66
     }
   ],
   "pnl_curve": [
@@ -186,16 +186,12 @@
       "pnl_usd": -2.16
     },
     {
-      "t": "2026-12-27T22:51:43Z",
-      "pnl_usd": -2.19
+      "t": "2026-12-27T22:52:42Z",
+      "pnl_usd": -2.14
     },
     {
-      "t": "2026-12-27T22:51:44Z",
-      "pnl_usd": -2.2
-    },
-    {
-      "t": "2026-12-27T22:51:44Z",
-      "pnl_usd": -2.19
+      "t": "2026-12-27T22:52:44Z",
+      "pnl_usd": -2.18
     }
   ],
   "daily_pnl": [
@@ -207,6 +203,16 @@
   "max_drawdown_pct": -5.22,
   "daily_pnl_pct": -1.56,
   "activity": [
+    {
+      "kind": "open",
+      "coin": "KPEPE",
+      "side": "Short",
+      "label": "KPEPE Short opened",
+      "usd": 162.54,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2026-12-27T22:52:29Z"
+    },
     {
       "kind": "close",
       "coin": "LIT",
@@ -404,16 +410,33 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 19.83,
-  "stake_usd": 21.21,
-  "stake_pct": 20.66,
-  "available_eur": 76.14,
-  "available_usd": 81.43,
-  "pnl_eur": -2.05,
-  "pnl_usd": -2.19,
-  "pnl_pct": -2.09,
-  "open_count": 2,
+  "stake_eur": 35.04,
+  "stake_usd": 37.48,
+  "stake_pct": 36.51,
+  "available_eur": 60.94,
+  "available_usd": 65.18,
+  "pnl_eur": -2.04,
+  "pnl_usd": -2.18,
+  "pnl_pct": -2.08,
+  "open_count": 3,
   "open_trades": [
+    {
+      "coin": "KPEPE",
+      "side": "Short",
+      "leverage": 10,
+      "stake_eur": 15.17,
+      "stake_usd": 16.23,
+      "size_eur": 151.98,
+      "size_usd": 162.54,
+      "entry": 0.003757,
+      "mark": 0.003757,
+      "pnl_eur": 0.0,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "stop": null,
+      "take_profit": null,
+      "liquidation": 0.00393537
+    },
     {
       "coin": "MOVE",
       "side": "Long",
@@ -423,10 +446,10 @@
       "size_eur": 13.51,
       "size_usd": 14.45,
       "entry": 0.004234,
-      "mark": 0.004143,
+      "mark": 0.004147,
       "pnl_eur": -0.29,
       "pnl_usd": -0.31,
-      "pnl_pct": -6.38,
+      "pnl_pct": -6.24,
       "stop": 0.003944,
       "take_profit": 0.004668,
       "liquidation": 0.00333197
@@ -435,15 +458,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 15.37,
-      "stake_usd": 16.44,
-      "size_eur": 46.31,
-      "size_usd": 49.53,
+      "stake_eur": 15.4,
+      "stake_usd": 16.48,
+      "size_eur": 46.34,
+      "size_usd": 49.56,
       "entry": 400.2,
-      "mark": 399.415,
-      "pnl_eur": -0.09,
-      "pnl_usd": -0.1,
-      "pnl_pct": -0.59,
+      "mark": 399.495,
+      "pnl_eur": -0.06,
+      "pnl_usd": -0.07,
+      "pnl_pct": -0.4,
       "stop": 391.44,
       "take_profit": 414.71,
       "liquidation": 296.45191756
