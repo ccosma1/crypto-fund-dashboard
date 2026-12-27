@@ -155,6 +155,23 @@
     .act + .act { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
     .act p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
     .empty { margin: 0; color: var(--muted); }
+    .more {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(8, 16, 28, 0.7);
+      color: var(--cyan);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+    .card .more { margin-top: 12px; }
+    .more:hover, .more:focus-visible { border-color: rgba(0, 217, 245, 0.45); outline: none; }
     .stack { display: grid; gap: 12px; }
     @media (min-width: 960px) {
       .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
@@ -195,7 +212,10 @@
     const freshEl = document.querySelector("#fresh");
     const updatedEl = document.querySelector("#updated");
     const mainEl = document.querySelector("#main");
+    const SHOW = 4;
+    const expanded = { open: false, closed: false, activity: false };
     let seen = false;
+    let lastData = null;
 
     function isNum(n) { return typeof n === "number" && Number.isFinite(n); }
     function safeText(s) {
@@ -529,7 +549,36 @@
       return box;
     }
 
+    function latestOpenTime(trade, events) {
+      const coin = safeText(trade && trade.coin);
+      const side = trade && (trade.side === "Long" || trade.side === "Short") ? trade.side : "";
+      let best = "";
+      events.forEach(function (item) {
+        if (!item || item.kind !== "open" || safeText(item.coin) !== coin) return;
+        if (side && item.side && item.side !== side) return;
+        if ((item.time || "") > best) best = item.time;
+      });
+      return best;
+    }
+    function visibleRows(items, key) {
+      if (expanded[key] || items.length <= SHOW) return items;
+      return items.slice(0, SHOW);
+    }
+    function moreButton(key, total) {
+      if (total <= SHOW) return null;
+      const hidden = total - SHOW;
+      const btn = el("button", "more", expanded[key] ? "Show less" : "Show " + hidden + " more");
+      btn.type = "button";
+      btn.setAttribute("aria-expanded", expanded[key] ? "true" : "false");
+      btn.addEventListener("click", function () {
+        expanded[key] = !expanded[key];
+        if (lastData) render(lastData);
+      });
+      return btn;
+    }
+
     function render(data) {
+      lastData = data;
       const when = berlin(data.updated_utc);
       updatedEl.textContent = when || "—";
       updatedEl.dateTime = data.updated_utc || "";
@@ -635,13 +684,15 @@
       openHead.append(el("h2", "", "Open trades"));
       openHead.append(el("p", "sub num " + tone(data.unrealized_usd), "Unrealized " + money(data.unrealized_usd, "$", true)));
       openWrap.append(openHead);
-      const open = Array.isArray(data.open_trades) ? data.open_trades : [];
+      const events = Array.isArray(data.activity) ? data.activity : [];
+      const open = Array.isArray(data.open_trades) ? data.open_trades.slice() : [];
+      open.sort(function (a, b) { return latestOpenTime(b, events).localeCompare(latestOpenTime(a, events)); });
       if (!open.length) {
         const empty = card();
         empty.append(el("p", "empty", "0 open trades — live scanner active"));
         openWrap.append(empty);
       }
-      open.forEach(function (trade) {
+      visibleRows(open, "open").forEach(function (trade) {
         const box = card();
         const top = el("div", "trade-top");
         top.append(el("h3", "", safeText(trade.coin) || "—"));
@@ -673,6 +724,8 @@
         box.append(facts);
         openWrap.append(box);
       });
+      const openMore = moreButton("open", open.length);
+      if (openMore) openWrap.append(openMore);
       bento.append(openWrap);
 
       const side = el("section", "c5 stack");
@@ -686,7 +739,7 @@
       closedCard.append(el("h2", "", "Closed trades"));
       const closed = Array.isArray(data.closed_trades) ? data.closed_trades : [];
       if (!closed.length) closedCard.append(el("p", "empty", "No closed trades yet."));
-      closed.forEach(function (trade) {
+      visibleRows(closed, "closed").forEach(function (trade) {
         const row = el("div", "act");
         const left = el("div");
         const name = [safeText(trade.coin) || "—", trade.side === "Long" || trade.side === "Short" ? trade.side : ""].filter(Boolean).join(" ");
@@ -695,15 +748,16 @@
         row.append(left, el("span", "sub num", berlin(trade.closed_utc)));
         closedCard.append(row);
       });
+      const closedMore = moreButton("closed", closed.length);
+      if (closedMore) closedCard.append(closedMore);
       side.append(closedCard);
       bento.append(side);
 
       const feed = el("section", "c12");
-      feed.append(el("h2", "", "Recent activity"));
+      feed.append(el("h2", "", "History"));
       const feedCard = card();
-      const events = Array.isArray(data.activity) ? data.activity : [];
       if (!events.length) feedCard.append(el("p", "empty", "No deposits or trades yet."));
-      events.forEach(function (item) {
+      visibleRows(events, "activity").forEach(function (item) {
         const row = el("div", "act");
         const left = el("div");
         left.append(el("strong", "", safeText(item.label) || "Activity"));
@@ -716,6 +770,8 @@
         row.append(left, el("span", "sub num", berlin(item.time)));
         feedCard.append(row);
       });
+      const historyMore = moreButton("activity", events.length);
+      if (historyMore) feedCard.append(historyMore);
       feed.append(feedCard);
       bento.append(feed);
       mainEl.replaceChildren(bento);
