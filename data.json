@@ -1,25 +1,25 @@
 {
-  "updated_utc": "2026-12-27T17:42:46Z",
+  "updated_utc": "2026-12-27T17:47:56Z",
   "status": "Live",
-  "account_eur": 96.46,
-  "account_usd": 103.17,
-  "perps_usd": 103.17,
-  "perps_eur": 96.46,
+  "account_eur": 96.14,
+  "account_usd": 102.83,
+  "perps_usd": 102.83,
+  "perps_eur": 96.14,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": 1.16,
-  "unrealized_eur": 1.08,
+  "unrealized_usd": 0.83,
+  "unrealized_eur": 0.78,
   "account_leverage": 2.05,
   "wins": 0,
   "losses": 3,
   "win_rate_pct": 0.0,
-  "long_usd": 211.19,
+  "long_usd": 210.85,
   "short_usd": 0.0,
-  "notional_usd": 211.19,
-  "btc_price_usd": 49953.5,
-  "btc_equivalent": 0.00206527,
+  "notional_usd": 210.85,
+  "btc_price_usd": 49950.5,
+  "btc_equivalent": 0.00205857,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -91,8 +91,12 @@
       "value_usd": 102.19
     },
     {
-      "t": "2026-12-27T17:42:45Z",
-      "value_usd": 103.17
+      "t": "2026-12-27T17:47:54Z",
+      "value_usd": 102.85
+    },
+    {
+      "t": "2026-12-27T17:47:56Z",
+      "value_usd": 102.83
     }
   ],
   "pnl_curve": [
@@ -153,8 +157,12 @@
       "pnl_usd": -2.65
     },
     {
-      "t": "2026-12-27T17:42:45Z",
-      "pnl_usd": -1.67
+      "t": "2026-12-27T17:47:54Z",
+      "pnl_usd": -1.99
+    },
+    {
+      "t": "2026-12-27T17:47:56Z",
+      "pnl_usd": -2.01
     }
   ],
   "daily_pnl": [
@@ -283,29 +291,29 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 66.66,
-  "stake_usd": 71.3,
-  "stake_pct": 69.11,
+  "stake_eur": 66.35,
+  "stake_usd": 70.96,
+  "stake_pct": 69.01,
   "available_eur": 29.8,
   "available_usd": 31.87,
-  "pnl_eur": -1.56,
-  "pnl_usd": -1.67,
-  "pnl_pct": -1.59,
+  "pnl_eur": -1.88,
+  "pnl_usd": -2.01,
+  "pnl_pct": -1.92,
   "open_count": 4,
   "open_trades": [
     {
       "coin": "DOGE",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 24.1,
-      "stake_usd": 25.78,
-      "size_eur": 71.2,
-      "size_usd": 76.15,
+      "stake_eur": 24.16,
+      "stake_usd": 25.83,
+      "size_eur": 71.25,
+      "size_usd": 76.2,
       "entry": 0.048334,
-      "mark": 0.048716,
-      "pnl_eur": 0.56,
-      "pnl_usd": 0.6,
-      "pnl_pct": 2.4,
+      "mark": 0.048757,
+      "pnl_eur": 0.62,
+      "pnl_usd": 0.66,
+      "pnl_pct": 2.61,
       "stop": 0.04783,
       "take_profit": 0.04909
     },
@@ -314,14 +322,14 @@
       "side": "Long",
       "leverage": 3,
       "stake_eur": 4.53,
-      "stake_usd": 4.84,
+      "stake_usd": 4.85,
       "size_eur": 13.6,
-      "size_usd": 14.54,
+      "size_usd": 14.55,
       "entry": 0.004234,
-      "mark": 0.004172,
+      "mark": 0.004173,
       "pnl_eur": -0.2,
-      "pnl_usd": -0.22,
-      "pnl_pct": -4.39,
+      "pnl_usd": -0.21,
+      "pnl_pct": -4.32,
       "stop": 0.003944,
       "take_profit": 0.004668
     },
@@ -329,15 +337,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 25.41,
-      "stake_usd": 27.17,
-      "size_eur": 73.95,
-      "size_usd": 79.09,
+      "stake_eur": 25.31,
+      "stake_usd": 27.07,
+      "size_eur": 73.85,
+      "size_usd": 78.99,
       "entry": 389.48,
-      "mark": 395.42,
-      "pnl_eur": 1.11,
-      "pnl_usd": 1.19,
-      "pnl_pct": 4.58,
+      "mark": 394.915,
+      "pnl_eur": 1.02,
+      "pnl_usd": 1.09,
+      "pnl_pct": 4.2,
       "stop": 379.45,
       "take_profit": 404.52
     },
@@ -345,15 +353,15 @@
       "coin": "USELESS",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 12.62,
-      "stake_usd": 13.5,
-      "size_eur": 38.72,
-      "size_usd": 41.41,
+      "stake_eur": 12.34,
+      "stake_usd": 13.2,
+      "size_eur": 38.44,
+      "size_usd": 41.11,
       "entry": 0.12446,
-      "mark": 0.123255,
-      "pnl_eur": -0.38,
-      "pnl_usd": -0.41,
-      "pnl_pct": -2.94,
+      "mark": 0.12238,
+      "pnl_eur": -0.66,
+      "pnl_usd": -0.71,
+      "pnl_pct": -5.09,
       "stop": 0.11947,
       "take_profit": 0.13194
     }
