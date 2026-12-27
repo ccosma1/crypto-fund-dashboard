@@ -191,6 +191,22 @@
     }
     .card .more { margin-top: 12px; }
     .more:hover, .more:focus-visible { border-color: rgba(0, 217, 245, 0.45); outline: none; }
+    .view-toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .stamp i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .stamp.live { color: var(--up); }
+    .stamp.pending { color: var(--amber); }
     .stack { display: grid; gap: 12px; }
     @media (min-width: 960px) {
       .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
@@ -219,7 +235,7 @@
       <div>
         <p class="eyebrow">Hyperliquid</p>
         <h1>Crypto Fund</h1>
-        <p class="updated">Last updated <time id="updated">…</time></p>
+        <p class="updated">Snapshot <time id="updated">…</time></p>
       </div>
       <div class="head-meta">
         <p id="fresh" class="fresh"><i></i><span>…</span></p>
@@ -235,7 +251,7 @@
     const HL_USER = "0x30ec6B30732731F2c0800385c8245e5CaD6ae8E0";
     const MAX_SLOTS = 6;
     const SHOW = 4;
-    const expanded = { open: false, closed: false, activity: false };
+    const expanded = { open: false, closed: false, activity: false, saved: false };
     let seen = false;
     let lastData = null;
     let freshIso = "";
@@ -638,6 +654,23 @@
       if (expanded[key] || items.length <= SHOW) return items;
       return items.slice(0, SHOW);
     }
+    function liveState() {
+      if (apiLive === false) return { cls: "pending", text: "Pending update" };
+      return { cls: "live", text: "Live" };
+    }
+    function savedState(iso) {
+      const parsed = Date.parse(iso || "");
+      if (!Number.isFinite(parsed) || Date.now() - parsed > 3 * 60 * 60 * 1000) {
+        return { cls: "pending", text: "Pending update" };
+      }
+      const when = berlin(iso);
+      return { cls: "saved", text: when ? "Saved " + when : "Saved" };
+    }
+    function statusMark(state) {
+      const node = el("span", "stamp " + state.cls);
+      node.append(el("i"), el("span", "", state.text));
+      return node;
+    }
     function moreButton(key, total) {
       if (total <= SHOW) return null;
       const hidden = total - SHOW;
@@ -760,7 +793,9 @@
       const hero = card("c12");
       const heroGrid = el("div", "hero-grid");
       const valueSide = el("div");
-      valueSide.append(el("p", "k", "Account value"));
+      const valueHead = el("div", "section-head");
+      valueHead.append(el("p", "k", "Account value"), statusMark(liveState()));
+      valueSide.append(valueHead);
       valueSide.append(el("p", "hero-value num", money(data.account_usd, "$", false)));
       valueSide.append(el("p", "sub num", money(data.account_eur, "€", false)));
       const mission = el("div");
@@ -797,44 +832,22 @@
       slotCard.append(el("p", "sub", Math.max(0, slotsMax - slotsUsed) + " free"));
       metrics.append(slotCard);
       metrics.append(marginCard(data));
-      metrics.append(fundingCard(data));
       const pnlCard = card();
       pnlCard.append(el("p", "k", "Trading PnL"));
       const pnlValue = el("p", "hero-value num " + tone(data.pnl_usd), money(data.pnl_usd, "$", true));
       pnlValue.style.fontSize = "26px";
       pnlCard.append(pnlValue);
       pnlCard.append(el("p", "sub num", money(data.pnl_eur, "€", true) + " · " + pct(data.pnl_pct)));
-      const tradeCount = (data.wins || 0) + (data.losses || 0);
-      const winLine = tradeCount
-        ? (isNum(data.win_rate_pct) ? data.win_rate_pct.toFixed(1) + "% win rate" : "— win rate") + " · " + profitFactorText(data) + " · " + tradeCount + (tradeCount === 1 ? " trade" : " trades")
-        : "No closed trades yet";
-      pnlCard.append(el("p", "note", winLine));
       pnlCard.append(el("p", "note num", "Net deposited " + money(data.net_deposited_usd, "$", false)));
       metrics.append(pnlCard);
       bento.append(metrics);
-
-      const charts = card("c8");
-      charts.append(el("p", "k", "Account value"));
-      charts.append(lineChart(data.curve, { key: "value_usd", baseline: data.net_deposited_usd, color: "#00d9f5", rate: rate, empty: "No account history yet." }));
-      charts.append(el("p", "note", "Dashed line is net deposited. The gap from that line is trading PnL, not a deposit."));
-      charts.append(el("p", "k", "Trading PnL"));
-      const pnlColor = !isNum(data.pnl_usd) || data.pnl_usd === 0 ? "#8ea0b5" : data.pnl_usd > 0 ? "#00f5a0" : "#ff3b6b";
-      charts.append(lineChart(data.pnl_curve, { key: "pnl_usd", baseline: 0, color: pnlColor, rate: rate, signed: true, height: 150, empty: "Trading PnL history isn't available yet." }));
-      bento.append(charts);
 
       const risk = card("c4");
       risk.append(el("p", "k", "Risk and margin"));
       const gauges = el("div", "gauges");
       const marginRatio = isNum(data.stake_pct) ? data.stake_pct / 100 : 0;
-      const dd = isNum(data.max_drawdown_pct) ? data.max_drawdown_pct : null;
-      const ddRatio = dd == null ? 0 : Math.min(1, Math.abs(dd) / 35);
-      const ddColor = dd != null && dd <= -35 ? "#ff3b6b" : dd != null && dd <= -20 ? "#ffc14a" : "#00f5a0";
-      gauges.append(
-        ring("Margin", pct(data.stake_pct).replace("+", ""), marginRatio, "#00d9f5", "Margin used"),
-        ring("Drawdown", dd == null ? "—" : pct(dd), ddRatio, ddColor, "Peak trading-PnL drop versus the −35% limit")
-      );
+      gauges.append(ring("Margin", pct(data.stake_pct).replace("+", ""), marginRatio, "#00d9f5", "Margin used"));
       risk.append(gauges);
-      risk.append(el("p", "note", "Drawdown ring fills at the −35% limit. It uses trading PnL, not deposits."));
       const levRow = el("div", "pair");
       const lev = el("div");
       lev.append(el("p", "k", "Leverage"), el("p", "hero-value num", (isNum(data.account_leverage) ? data.account_leverage.toFixed(2) : "0.00") + "×"));
@@ -862,9 +875,10 @@
       risk.append(el("p", "note num", money(data.available_usd, "$", false) + " free · " + money(data.stake_usd, "$", false) + " at stake"));
       bento.append(risk);
 
-      const openWrap = el("section", "c7 stack");
+      const openWrap = el("section", "c8 stack");
       const openHead = el("div", "section-head");
       openHead.append(el("h2", "", "Open trades"));
+      openHead.append(statusMark(liveState()));
       openHead.append(el("p", "sub num " + tone(data.unrealized_usd), "Unrealized " + money(data.unrealized_usd, "$", true)));
       openWrap.append(openHead);
       const events = Array.isArray(data.activity) ? data.activity : [];
@@ -911,7 +925,58 @@
       if (openMore) openWrap.append(openMore);
       bento.append(openWrap);
 
-      const side = el("section", "c5 stack");
+      const savedInfo = savedState(data.updated_utc);
+      const viewBtn = el("button", "more view-toggle c12");
+      viewBtn.type = "button";
+      viewBtn.setAttribute("aria-expanded", expanded.saved ? "true" : "false");
+      viewBtn.append(el("span", "", expanded.saved ? "Hide saved history" : "View saved history"), statusMark(savedInfo));
+      viewBtn.addEventListener("click", function () {
+        expanded.saved = !expanded.saved;
+        if (lastData) render(lastData);
+      });
+      bento.append(viewBtn);
+
+      if (expanded.saved) {
+      const savedWrap = el("section", "c12 stack");
+      const savedHead = el("div", "section-head");
+      savedHead.append(el("h2", "", "Saved history"));
+      savedHead.append(statusMark(savedInfo));
+      savedWrap.append(savedHead);
+      savedWrap.append(el("p", "note", "Charts, closed trades, win rate, funding, and fees wait for the next snapshot."));
+      const savedMetrics = el("div", "metric-row");
+      savedMetrics.append(fundingCard(data));
+      const recordCard = card();
+      recordCard.append(el("p", "k", "Closed record"));
+      const tradeCount = (data.wins || 0) + (data.losses || 0);
+      const recordValue = el("p", "hero-value num", tradeCount ? (isNum(data.win_rate_pct) ? data.win_rate_pct.toFixed(1) + "%" : "—") : "—");
+      recordValue.style.fontSize = "26px";
+      recordCard.append(recordValue);
+      recordCard.append(el("p", "sub", tradeCount ? profitFactorText(data) + " · " + tradeCount + (tradeCount === 1 ? " trade" : " trades") : "No closed trades yet"));
+      savedMetrics.append(recordCard);
+      savedWrap.append(savedMetrics);
+
+      const charts = card("c8");
+      charts.append(el("p", "k", "Account value"));
+      charts.append(lineChart(data.curve, { key: "value_usd", baseline: data.net_deposited_usd, color: "#00d9f5", rate: rate, empty: "No account history yet." }));
+      charts.append(el("p", "note", "Dashed line is net deposited. The gap from that line is trading PnL, not a deposit."));
+      charts.append(el("p", "k", "Trading PnL"));
+      const pnlColor = !isNum(data.pnl_usd) || data.pnl_usd === 0 ? "#8ea0b5" : data.pnl_usd > 0 ? "#00f5a0" : "#ff3b6b";
+      charts.append(lineChart(data.pnl_curve, { key: "pnl_usd", baseline: 0, color: pnlColor, rate: rate, signed: true, height: 150, empty: "Trading PnL history isn't available yet." }));
+      const chartRow = el("div", "bento");
+      chartRow.append(charts);
+      const drawdown = card("c4");
+      drawdown.append(el("p", "k", "Drawdown"));
+      const ddGauges = el("div", "gauges");
+      const dd = isNum(data.max_drawdown_pct) ? data.max_drawdown_pct : null;
+      const ddRatio = dd == null ? 0 : Math.min(1, Math.abs(dd) / 35);
+      const ddColor = dd != null && dd <= -35 ? "#ff3b6b" : dd != null && dd <= -20 ? "#ffc14a" : "#00f5a0";
+      ddGauges.append(ring("Drawdown", dd == null ? "—" : pct(dd), ddRatio, ddColor, "Peak trading-PnL drop versus the −35% limit"));
+      drawdown.append(ddGauges);
+      drawdown.append(el("p", "note", "Drawdown ring fills at the −35% limit. It uses trading PnL, not deposits."));
+      chartRow.append(drawdown);
+      savedWrap.append(chartRow);
+
+      const side = el("div", "stack");
       const dailyHead = el("div", "section-head");
       dailyHead.append(el("h2", "", "Daily closed PnL"));
       dailyHead.append(el("p", "sub num " + tone(data.daily_pnl_pct), "Today " + pct(data.daily_pnl_pct)));
@@ -934,9 +999,9 @@
       const closedMore = moreButton("closed", closed.length);
       if (closedMore) closedCard.append(closedMore);
       side.append(closedCard);
-      bento.append(side);
+      savedWrap.append(side);
 
-      const feed = el("section", "c12");
+      const feed = el("section");
       feed.append(el("h2", "", "History"));
       const feedCard = card();
       if (!events.length) feedCard.append(el("p", "empty", "No deposits or trades yet."));
@@ -956,7 +1021,9 @@
       const historyMore = moreButton("activity", events.length);
       if (historyMore) feedCard.append(historyMore);
       feed.append(feedCard);
-      bento.append(feed);
+      savedWrap.append(feed);
+      bento.append(savedWrap);
+      }
       mainEl.replaceChildren(bento);
     }
 
