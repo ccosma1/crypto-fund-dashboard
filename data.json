@@ -1,25 +1,25 @@
 {
-  "updated_utc": "2026-12-27T10:30:27Z",
+  "updated_utc": "2026-12-27T10:30:56Z",
   "status": "Live",
-  "account_eur": 97.0,
-  "account_usd": 103.74,
-  "perps_usd": 103.74,
-  "perps_eur": 97.0,
+  "account_eur": 96.99,
+  "account_usd": 103.73,
+  "perps_usd": 103.73,
+  "perps_eur": 96.99,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": 1.79,
-  "unrealized_eur": 1.67,
+  "unrealized_usd": 1.78,
+  "unrealized_eur": 1.66,
   "account_leverage": 2.04,
   "wins": 0,
   "losses": 3,
   "win_rate_pct": 0.0,
-  "long_usd": 211.82,
+  "long_usd": 211.8,
   "short_usd": 0.0,
-  "notional_usd": 211.82,
-  "btc_price_usd": 49814.5,
-  "btc_equivalent": 0.00208259,
+  "notional_usd": 211.8,
+  "btc_price_usd": 49821.5,
+  "btc_equivalent": 0.00208203,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -79,12 +79,12 @@
       "value_usd": 102.72
     },
     {
-      "t": "2026-12-27T10:30:26Z",
-      "value_usd": 103.73
+      "t": "2026-12-27T10:30:52Z",
+      "value_usd": 103.78
     },
     {
-      "t": "2026-12-27T10:30:27Z",
-      "value_usd": 103.74
+      "t": "2026-12-27T10:30:56Z",
+      "value_usd": 103.73
     }
   ],
   "pnl_curve": [
@@ -133,16 +133,12 @@
       "pnl_usd": -2.12
     },
     {
-      "t": "2026-12-27T10:30:26Z",
+      "t": "2026-12-27T10:30:52Z",
+      "pnl_usd": -1.06
+    },
+    {
+      "t": "2026-12-27T10:30:56Z",
       "pnl_usd": -1.11
-    },
-    {
-      "t": "2026-12-27T10:30:27Z",
-      "pnl_usd": -1.1
-    },
-    {
-      "t": "2026-12-27T10:30:27Z",
-      "pnl_usd": -1.09
     }
   ],
   "daily_pnl": [
@@ -271,14 +267,14 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 67.2,
-  "stake_usd": 71.87,
+  "stake_eur": 67.19,
+  "stake_usd": 71.86,
   "stake_pct": 69.28,
   "available_eur": 29.8,
   "available_usd": 31.87,
-  "pnl_eur": -1.02,
-  "pnl_usd": -1.09,
-  "pnl_pct": -1.04,
+  "pnl_eur": -1.04,
+  "pnl_usd": -1.11,
+  "pnl_pct": -1.06,
   "open_count": 4,
   "open_trades": [
     {
@@ -286,14 +282,14 @@
       "side": "Long",
       "leverage": 3,
       "stake_eur": 24.22,
-      "stake_usd": 25.91,
+      "stake_usd": 25.9,
       "size_eur": 71.32,
       "size_usd": 76.28,
       "entry": 0.048334,
-      "mark": 0.04879,
-      "pnl_eur": 0.69,
+      "mark": 0.048803,
+      "pnl_eur": 0.68,
       "pnl_usd": 0.73,
-      "pnl_pct": 2.92,
+      "pnl_pct": 2.9,
       "stop": 0.04783,
       "take_profit": 0.04909
     },
@@ -301,15 +297,15 @@
       "coin": "MOVE",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 4.88,
+      "stake_eur": 4.89,
       "stake_usd": 5.22,
-      "size_eur": 14.0,
+      "size_eur": 14.01,
       "size_usd": 14.98,
       "entry": 0.004234,
-      "mark": 0.004295,
-      "pnl_eur": 0.2,
+      "mark": 0.004299,
+      "pnl_eur": 0.21,
       "pnl_usd": 0.22,
-      "pnl_pct": 4.39,
+      "pnl_pct": 4.53,
       "stop": 0.003944,
       "take_profit": 0.004668
     },
@@ -317,15 +313,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 24.4,
-      "stake_usd": 26.1,
-      "size_eur": 72.94,
-      "size_usd": 78.01,
+      "stake_eur": 24.38,
+      "stake_usd": 26.07,
+      "size_eur": 72.92,
+      "size_usd": 77.98,
       "entry": 389.48,
-      "mark": 390.01,
-      "pnl_eur": 0.1,
-      "pnl_usd": 0.11,
-      "pnl_pct": 0.43,
+      "mark": 390.0,
+      "pnl_eur": 0.08,
+      "pnl_usd": 0.09,
+      "pnl_pct": 0.34,
       "stop": 379.45,
       "take_profit": 404.52
     },
@@ -334,14 +330,14 @@
       "side": "Long",
       "leverage": 3,
       "stake_eur": 13.7,
-      "stake_usd": 14.65,
+      "stake_usd": 14.66,
       "size_eur": 39.79,
-      "size_usd": 42.55,
+      "size_usd": 42.56,
       "entry": 0.12446,
-      "mark": 0.126675,
-      "pnl_eur": 0.68,
-      "pnl_usd": 0.73,
-      "pnl_pct": 5.25,
+      "mark": 0.126755,
+      "pnl_eur": 0.69,
+      "pnl_usd": 0.74,
+      "pnl_pct": 5.3,
       "stop": 0.11947,
       "take_profit": 0.13194
     }
