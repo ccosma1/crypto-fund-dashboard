@@ -138,21 +138,38 @@
     dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
     dd { margin: 3px 0 0; font-weight: 700; }
     dd span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 500; }
-    .range { position: relative; height: 18px; margin-top: 14px; }
-    .range-line { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: linear-gradient(90deg, var(--down), var(--cyan), var(--up)); opacity: 0.85; }
-    .range .mark, .range .entry {
+    .lane { margin-top: 14px; }
+    .lane-ends { display: flex; justify-content: space-between; gap: 12px; }
+    .lane-ends p { margin: 0; min-width: 0; }
+    .lane-ends .end { text-align: right; }
+    .lane-k { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .lane-stop { color: var(--down); font-weight: 700; }
+    .lane-target { color: var(--up); font-weight: 700; }
+    .lane-bar { position: relative; margin: 10px 7px 2px; }
+    .lane-track { height: 8px; border-radius: 999px; background: var(--track); }
+    .lane-dot {
       position: absolute;
-      top: 3px;
-      width: 12px;
-      height: 12px;
-      margin-left: -6px;
+      z-index: 1;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border: 2px solid #041018;
       border-radius: 50%;
       background: var(--cyan);
-      box-shadow: 0 0 0 4px rgba(0, 217, 245, 0.18);
+      box-shadow: 0 0 0 4px rgba(0, 217, 245, 0.22);
     }
-    .range .entry { width: 2px; height: 16px; top: 1px; margin-left: -1px; border-radius: 1px; background: var(--ink); box-shadow: none; }
-    .range .liq { position: absolute; top: 1px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: var(--amber); }
-    .range-labels { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .lane-read { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .lane-key {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin: 0 4px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 217, 245, 0.2);
+      vertical-align: -1px;
+    }
     .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .act + .act { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
     .act p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
@@ -491,39 +508,45 @@
       return stack;
     }
 
-    function rangeBar(trade) {
-      const points = [trade.stop, trade.entry, trade.mark, trade.take_profit, trade.liquidation].filter(isNum);
-      if (!isNum(trade.mark) || points.length < 2) return null;
-      const lo = Math.min.apply(null, points);
-      const hi = Math.max.apply(null, points);
-      const span = hi - lo || 1;
-      const at = function (value) { return ((value - lo) / span) * 100; };
-      const box = el("div");
-      const range = el("div", "range");
-      range.append(el("div", "range-line"));
-      if (isNum(trade.entry)) {
-        const entry = el("i", "entry");
-        entry.style.left = at(trade.entry) + "%";
-        range.append(entry);
+    function journeyText(ratio) {
+      if (ratio < -0.0005) return "past the stop";
+      if (ratio > 1.0005) return "past the take-profit";
+      if (Math.abs(ratio) <= 0.0005) return "at the stop";
+      if (Math.abs(ratio - 1) <= 0.0005) return "at the take-profit";
+      return (Math.round(ratio * 1000) / 10).toFixed(1) + "% of the way from the stop to the take-profit";
+    }
+    function priceLane(trade) {
+      const stop = trade.stop;
+      const target = trade.take_profit;
+      const mark = trade.mark;
+      const box = el("div", "lane");
+      if (!isNum(mark) || !isNum(stop) || !isNum(target) || stop === target) {
+        const missing = [];
+        if (!isNum(stop)) missing.push("stop");
+        if (!isNum(target)) missing.push("take-profit");
+        const reason = !isNum(mark) ? "Current price is unavailable." : missing.length ? "No resting " + missing.join(" or ") + " on this position." : "Stop and take-profit are the same price.";
+        box.append(el("p", "lane-read", reason));
+        return box;
       }
+      const ratio = (mark - stop) / (target - stop);
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const ends = el("div", "lane-ends");
+      const left = el("p");
+      left.append(el("span", "lane-k", "Stop"), el("span", "num lane-stop", price(stop)));
+      const right = el("p", "end");
+      right.append(el("span", "lane-k", "Take profit"), el("span", "num lane-target", price(target)));
+      ends.append(left, right);
+      const bar = el("div", "lane-bar");
+      const dot = el("i", "lane-dot");
+      dot.style.left = (clamped * 100) + "%";
+      bar.append(el("div", "lane-track"), dot);
+      const read = el("p", "lane-read");
+      read.append(document.createTextNode("This "), el("i", "lane-key"), document.createTextNode(" is the price now, " + price(mark) + ". It is " + journeyText(ratio) + "."));
       if (isNum(trade.liquidation)) {
-        const liq = el("i", "liq");
-        liq.style.left = at(trade.liquidation) + "%";
-        range.append(liq);
+        const gap = distanceText(mark, trade.liquidation);
+        if (gap) read.append(document.createTextNode(" Liquidation at " + price(trade.liquidation) + " is " + gap + "."));
       }
-      const mark = el("i", "mark");
-      mark.style.left = at(trade.mark) + "%";
-      range.append(mark);
-      const labels = el("div", "range-labels num");
-      function chip(name, value) {
-        if (!isNum(value) || !trade.mark) return;
-        const dist = (value - trade.mark) / trade.mark * 100;
-        labels.append(el("span", "", name + " " + price(value) + " · " + Math.abs(dist).toFixed(1) + "%"));
-      }
-      chip("SL", trade.stop);
-      chip("Liq", trade.liquidation);
-      chip("TP", trade.take_profit);
-      box.append(range, labels);
+      box.append(ends, bar, read);
       return box;
     }
 
@@ -601,7 +624,8 @@
     function distanceText(mark, target) {
       if (!isNum(mark) || !isNum(target) || mark === 0) return "";
       const dist = (target - mark) / mark * 100;
-      return Math.abs(dist).toFixed(1) + "% " + (dist > 0 ? "above" : dist < 0 ? "below" : "at mark");
+      if (dist === 0) return "at the current price";
+      return Math.abs(dist).toFixed(1) + "% " + (dist > 0 ? "above" : "below") + " now";
     }
     function profitFactorText(data) {
       if (isNum(data.profit_factor)) return "PF " + data.profit_factor.toFixed(2);
@@ -833,14 +857,14 @@
         const call = el("div", "stake-call");
         call.append(el("p", "k", "Notional"), el("p", "v num", money(trade.size_usd, "$", false)), el("p", "sub num", "Margin " + money(trade.stake_usd, "$", false)));
         box.append(call);
-        const visual = rangeBar(trade);
+        const visual = priceLane(trade);
         if (visual) box.append(visual);
         const facts = el("dl");
-        [["Entry", price(trade.entry), ""],
-          ["Mark", price(trade.mark), ""],
+        [["Now", price(trade.mark), ""],
+          ["Entry", price(trade.entry), ""],
           ["Unrealized", money(trade.pnl_usd, "$", true), pct(trade.pnl_pct)],
-          ["Stop-loss", price(trade.stop), distanceText(trade.mark, trade.stop)],
-          ["Take-profit", price(trade.take_profit), distanceText(trade.mark, trade.take_profit)],
+          ["Stop", price(trade.stop), distanceText(trade.mark, trade.stop)],
+          ["Take profit", price(trade.take_profit), distanceText(trade.mark, trade.take_profit)],
           ["Liquidation", price(trade.liquidation), distanceText(trade.mark, trade.liquidation)]
         ].forEach(function (row) {
           const cell = el("div");
