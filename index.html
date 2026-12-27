@@ -319,6 +319,12 @@
       const halted = /halt|stop|offline/i.test(status);
       const stamp = Date.parse(freshIso);
       const mins = Number.isFinite(stamp) ? (Date.now() - stamp) / 60000 : null;
+      const freshFor = 6 * 60;
+      const staleFor = 24 * 60;
+      const ageLabel = function (value) {
+        if (value >= 60) return Math.max(1, Math.round(value / 60)) + "h ago";
+        return Math.max(1, Math.round(value)) + "m ago";
+      };
       let cls = "bad";
       let text = "Offline";
       let title = "Account figures are unavailable";
@@ -326,23 +332,23 @@
         cls = "live";
         text = "Live";
         title = "Prices are updating from Hyperliquid";
-      } else if (mins != null && mins < 15 && halted) {
+      } else if (mins != null && mins < freshFor && halted) {
         cls = "bad";
         text = status || "Offline";
         title = status;
-      } else if (mins != null && mins < 15 && apiLive === false) {
+      } else if (mins != null && mins < freshFor && apiLive === false) {
         cls = "warn";
         text = "Snapshot";
         title = "Hyperliquid did not answer. Showing the saved snapshot.";
-      } else if (mins != null && mins < 15) {
+      } else if (mins != null && mins < freshFor) {
         cls = "live";
         text = status || "Live";
         title = "Saved snapshot";
-      } else if (mins != null && mins <= 60) {
+      } else if (mins != null && mins <= staleFor) {
         cls = "warn";
-        text = "Stale (" + Math.max(1, Math.round(mins)) + "m ago)";
+        text = "Stale (" + ageLabel(mins) + ")";
         if (status && !/^live$/i.test(status)) text = status + " · " + text;
-        title = "Saved snapshot is " + Math.max(1, Math.round(mins)) + " minutes old";
+        title = "Saved snapshot is " + ageLabel(mins);
       }
       freshEl.className = "fresh " + cls;
       freshEl.querySelector("span").textContent = text;

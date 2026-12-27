@@ -1,4 +1,7 @@
-sync/
+sync/account.json
+sync/dashboard_sync.log
+sync/dashboard_sync.lock
+sync/__pycache__/
 Thumbs.db
 Desktop.ini
 *.log
