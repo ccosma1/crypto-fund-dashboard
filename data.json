@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-27T22:20:46Z",
+  "updated_utc": "2026-12-27T22:25:53Z",
   "status": "Live",
-  "account_eur": 96.74,
-  "account_usd": 103.46,
-  "perps_usd": 103.46,
-  "perps_eur": 96.74,
+  "account_eur": 96.46,
+  "account_usd": 103.17,
+  "perps_usd": 103.17,
+  "perps_eur": 96.46,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": 0.41,
-  "unrealized_eur": 0.38,
+  "unrealized_usd": 0.11,
+  "unrealized_eur": 0.1,
   "account_leverage": 0.63,
   "wins": 2,
   "losses": 4,
@@ -20,11 +20,11 @@
   "funding_usd": 0.14,
   "fees_usd": 0.29,
   "max_slots": 6,
-  "long_usd": 64.8,
+  "long_usd": 64.49,
   "short_usd": 0.0,
-  "notional_usd": 64.79,
-  "btc_price_usd": 49887.5,
-  "btc_equivalent": 0.00207387,
+  "notional_usd": 64.5,
+  "btc_price_usd": 49589.5,
+  "btc_equivalent": 0.00208044,
   "net_deposited_usd": 104.84,
   "curve": [
     {
@@ -104,8 +104,8 @@
       "value_usd": 104.2
     },
     {
-      "t": "2026-12-27T22:20:44Z",
-      "value_usd": 103.46
+      "t": "2026-12-27T22:25:50Z",
+      "value_usd": 103.17
     }
   ],
   "pnl_curve": [
@@ -174,8 +174,8 @@
       "pnl_usd": -0.64
     },
     {
-      "t": "2026-12-27T22:20:44Z",
-      "pnl_usd": -1.38
+      "t": "2026-12-27T22:25:50Z",
+      "pnl_usd": -1.67
     }
   ],
   "daily_pnl": [
@@ -384,29 +384,29 @@
       "time": "2026-12-26T07:34:39Z"
     }
   ],
-  "stake_eur": 20.6,
-  "stake_usd": 22.03,
-  "stake_pct": 21.29,
+  "stake_eur": 20.32,
+  "stake_usd": 21.73,
+  "stake_pct": 21.07,
   "available_eur": 76.14,
   "available_usd": 81.43,
-  "pnl_eur": -1.29,
-  "pnl_usd": -1.38,
-  "pnl_pct": -1.31,
+  "pnl_eur": -1.56,
+  "pnl_usd": -1.67,
+  "pnl_pct": -1.59,
   "open_count": 2,
   "open_trades": [
     {
       "coin": "MOVE",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 4.65,
-      "stake_usd": 4.98,
-      "size_eur": 13.7,
-      "size_usd": 14.66,
+      "stake_eur": 4.57,
+      "stake_usd": 4.89,
+      "size_eur": 13.62,
+      "size_usd": 14.56,
       "entry": 0.004234,
-      "mark": 0.004201,
-      "pnl_eur": -0.1,
-      "pnl_usd": -0.1,
-      "pnl_pct": -2.13,
+      "mark": 0.004178,
+      "pnl_eur": -0.18,
+      "pnl_usd": -0.2,
+      "pnl_pct": -3.97,
       "stop": 0.003944,
       "take_profit": 0.004668,
       "liquidation": 0.00333197
@@ -415,15 +415,15 @@
       "coin": "XMR",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 15.94,
-      "stake_usd": 17.05,
-      "size_eur": 46.88,
-      "size_usd": 50.14,
+      "stake_eur": 15.75,
+      "stake_usd": 16.85,
+      "size_eur": 46.69,
+      "size_usd": 49.93,
       "entry": 400.2,
-      "mark": 404.29,
-      "pnl_eur": 0.48,
-      "pnl_usd": 0.51,
-      "pnl_pct": 3.08,
+      "mark": 402.705,
+      "pnl_eur": 0.29,
+      "pnl_usd": 0.31,
+      "pnl_pct": 1.87,
       "stop": 391.44,
       "take_profit": 414.71,
       "liquidation": 296.45191756
