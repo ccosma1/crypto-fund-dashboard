@@ -204,6 +204,7 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
+    .stamp-row { display: inline-flex; align-items: center; gap: 8px; }
     .stamp i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
     .stamp.live { color: var(--up); }
     .stamp.pending { color: var(--amber); }
@@ -216,7 +217,7 @@
       .c7 { grid-column: span 7; }
       .c8 { grid-column: span 8; }
       .c12 { grid-column: span 12; }
-      .hero-grid { grid-template-columns: 1.15fr 0.85fr; align-items: end; }
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr 0.9fr; align-items: start; }
       h1 { font-size: 26px; }
     }
     @media (max-width: 720px) {
@@ -793,11 +794,18 @@
       const hero = card("c12");
       const heroGrid = el("div", "hero-grid");
       const valueSide = el("div");
-      const valueHead = el("div", "section-head");
+      const valueHead = el("div", "stamp-row");
       valueHead.append(el("p", "k", "Account value"), statusMark(liveState()));
       valueSide.append(valueHead);
       valueSide.append(el("p", "hero-value num", money(data.account_usd, "$", false)));
       valueSide.append(el("p", "sub num", money(data.account_eur, "€", false)));
+      const unrealSide = el("div");
+      const unrealHead = el("div", "stamp-row");
+      unrealHead.append(el("p", "k", "Unrealized"), statusMark(liveState()));
+      unrealSide.append(unrealHead);
+      unrealSide.append(el("p", "hero-value num " + tone(data.unrealized_usd), money(data.unrealized_usd, "$", true)));
+      const unrealPct = isNum(data.unrealized_usd) && isNum(data.account_usd) && data.account_usd ? pct(data.unrealized_usd / data.account_usd * 100) : "";
+      unrealSide.append(el("p", "sub num", [money(data.unrealized_eur, "€", true), unrealPct].filter(function (part) { return part && part !== "—"; }).join(" · ")));
       const mission = el("div");
       mission.append(el("p", "k", "Mission: 1 BTC"));
       const eq = isNum(data.btc_equivalent) ? data.btc_equivalent : null;
@@ -811,7 +819,7 @@
       bar.append(fill);
       const priceLine = el("p", "note num", isNum(data.btc_price_usd) ? "BTC " + money(data.btc_price_usd, "$", false) : "");
       mission.append(missionTop, bar, priceLine);
-      heroGrid.append(valueSide, mission);
+      heroGrid.append(valueSide, unrealSide, mission);
       hero.append(heroGrid);
       bento.append(hero);
 
@@ -832,14 +840,6 @@
       slotCard.append(el("p", "sub", Math.max(0, slotsMax - slotsUsed) + " free"));
       metrics.append(slotCard);
       metrics.append(marginCard(data));
-      const pnlCard = card();
-      pnlCard.append(el("p", "k", "Trading PnL"));
-      const pnlValue = el("p", "hero-value num " + tone(data.pnl_usd), money(data.pnl_usd, "$", true));
-      pnlValue.style.fontSize = "26px";
-      pnlCard.append(pnlValue);
-      pnlCard.append(el("p", "sub num", money(data.pnl_eur, "€", true) + " · " + pct(data.pnl_pct)));
-      pnlCard.append(el("p", "note num", "Net deposited " + money(data.net_deposited_usd, "$", false)));
-      metrics.append(pnlCard);
       bento.append(metrics);
 
       const risk = card("c4");
@@ -879,7 +879,6 @@
       const openHead = el("div", "section-head");
       openHead.append(el("h2", "", "Open trades"));
       openHead.append(statusMark(liveState()));
-      openHead.append(el("p", "sub num " + tone(data.unrealized_usd), "Unrealized " + money(data.unrealized_usd, "$", true)));
       openWrap.append(openHead);
       const events = Array.isArray(data.activity) ? data.activity : [];
       const open = Array.isArray(data.open_trades) ? data.open_trades.slice() : [];
@@ -959,7 +958,15 @@
       charts.append(el("p", "k", "Account value"));
       charts.append(lineChart(data.curve, { key: "value_usd", baseline: data.net_deposited_usd, color: "#00d9f5", rate: rate, empty: "No account history yet." }));
       charts.append(el("p", "note", "Dashed line is net deposited. The gap from that line is trading PnL, not a deposit."));
-      charts.append(el("p", "k", "Trading PnL"));
+      const pnlHead = el("div", "section-head");
+      pnlHead.style.marginTop = "18px";
+      pnlHead.append(el("p", "k", "Trading PnL"));
+      charts.append(pnlHead);
+      const pnlValue = el("p", "hero-value num " + tone(data.pnl_usd), money(data.pnl_usd, "$", true));
+      pnlValue.style.fontSize = "32px";
+      charts.append(pnlValue);
+      charts.append(el("p", "sub num", money(data.pnl_eur, "€", true) + " · " + pct(data.pnl_pct)));
+      charts.append(el("p", "note num", "Net deposited " + money(data.net_deposited_usd, "$", false)));
       const pnlColor = !isNum(data.pnl_usd) || data.pnl_usd === 0 ? "#8ea0b5" : data.pnl_usd > 0 ? "#00f5a0" : "#ff3b6b";
       charts.append(lineChart(data.pnl_curve, { key: "pnl_usd", baseline: 0, color: pnlColor, rate: rate, signed: true, height: 150, empty: "Trading PnL history isn't available yet." }));
       const chartRow = el("div", "bento");
