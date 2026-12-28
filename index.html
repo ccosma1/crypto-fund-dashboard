@@ -250,7 +250,6 @@
     const mainEl = document.querySelector("#main");
     const HL_INFO = "https://api.hyperliquid.xyz/info";
     const HL_USER = "0x30ec6B30732731F2c0800385c8245e5CaD6ae8E0";
-    const MAX_SLOTS = 6;
     const SHOW = 4;
     const expanded = { open: false, closed: false, activity: false, saved: false };
     let seen = false;
@@ -825,19 +824,13 @@
 
       const metrics = el("section", "c12 metric-row");
       metrics.append(metricCard("Perps", money(data.perps_usd, "$", false), money(data.perps_eur, "€", false)));
-      const slotsMax = isNum(data.max_slots) && data.max_slots > 0 ? data.max_slots : MAX_SLOTS;
-      const slotsUsed = isNum(data.open_count) ? data.open_count : (Array.isArray(data.open_trades) ? data.open_trades.length : 0);
+      const openCount = isNum(data.open_count) ? data.open_count : (Array.isArray(data.open_trades) ? data.open_trades.length : 0);
       const slotCard = card();
-      slotCard.append(el("p", "k", "Open slots"));
-      const slotValue = el("p", "hero-value num", slotsUsed + " / " + slotsMax);
+      slotCard.append(el("p", "k", "Open"));
+      const slotValue = el("p", "hero-value num", String(openCount));
       slotValue.style.fontSize = "26px";
       slotCard.append(slotValue);
-      const slotTrack = el("div", "track");
-      const slotFill = el("span");
-      slotFill.style.width = Math.min(100, (slotsUsed / slotsMax) * 100) + "%";
-      slotTrack.append(slotFill);
-      slotCard.append(slotTrack);
-      slotCard.append(el("p", "sub", Math.max(0, slotsMax - slotsUsed) + " free"));
+      slotCard.append(el("p", "sub", openCount === 1 ? "position" : "positions"));
       metrics.append(slotCard);
       metrics.append(marginCard(data));
       bento.append(metrics);
@@ -1136,8 +1129,7 @@
         btc_price_usd: btc == null ? base.btc_price_usd : btc,
         btc_equivalent: btc && account ? Math.round(account / btc * 1e8) / 1e8 : base.btc_equivalent,
         open_count: positions.length,
-        open_trades: positions,
-        max_slots: base.max_slots || MAX_SLOTS
+        open_trades: positions
       });
       if (isNum(next.net_deposited_usd) && isNum(next.account_usd)) {
         next.pnl_usd = round2(next.account_usd - next.net_deposited_usd);
