@@ -1,42 +1,38 @@
 {
-  "updated_utc": "2027-01-02T06:43:34Z",
+  "updated_utc": "2027-01-02T16:24:45Z",
   "status": "Live",
-  "account_eur": 347.9,
-  "account_usd": 368.25,
-  "perps_usd": 368.25,
-  "perps_eur": 347.9,
+  "account_eur": 350.7,
+  "account_usd": 371.22,
+  "perps_usd": 371.22,
+  "perps_eur": 350.7,
   "spot_usd": 0.0,
   "spot_eur": 0.0,
   "staked_usd": 0.0,
   "staked_eur": 0.0,
-  "unrealized_usd": 26.44,
-  "unrealized_eur": 24.98,
-  "account_leverage": 1.81,
-  "wins": 19,
-  "losses": 37,
-  "win_rate_pct": 33.9,
-  "profit_factor": 1.08,
-  "gross_pnl_usd": 8.32,
+  "unrealized_usd": 19.06,
+  "unrealized_eur": 18.01,
+  "account_leverage": 2.88,
+  "wins": 20,
+  "losses": 38,
+  "win_rate_pct": 34.5,
+  "profit_factor": 1.17,
+  "gross_pnl_usd": 19.05,
   "funding_usd": -0.11,
-  "fees_usd": 4.45,
+  "fees_usd": 4.78,
   "max_slots": 6,
-  "long_usd": 40.48,
-  "short_usd": 624.25,
-  "notional_usd": 664.74,
-  "btc_price_usd": 46907.5,
-  "btc_equivalent": 0.00785059,
+  "long_usd": 229.48,
+  "short_usd": 839.83,
+  "notional_usd": 1069.32,
+  "btc_price_usd": 46736.5,
+  "btc_equivalent": 0.00794286,
   "net_deposited_usd": 338.47,
   "curve": [
     {
-      "t": "2026-12-26T06:46:24Z",
+      "t": "2026-12-26T10:56:00Z",
       "value_usd": 0.0
     },
     {
-      "t": "2026-12-26T07:46:24Z",
-      "value_usd": 104.84
-    },
-    {
-      "t": "2026-12-26T13:56:00Z",
+      "t": "2026-12-26T11:56:00Z",
       "value_usd": 104.84
     },
     {
@@ -44,20 +40,20 @@
       "value_usd": 104.85
     },
     {
-      "t": "2026-12-26T22:36:00Z",
-      "value_usd": 103.22
+      "t": "2026-12-26T20:36:00Z",
+      "value_usd": 104.85
     },
     {
-      "t": "2026-12-27T02:36:00Z",
-      "value_usd": 100.72
+      "t": "2026-12-26T22:36:00Z",
+      "value_usd": 103.22
     },
     {
       "t": "2026-12-27T04:56:00Z",
       "value_usd": 102.15
     },
     {
-      "t": "2026-12-27T11:36:00Z",
-      "value_usd": 102.38
+      "t": "2026-12-27T06:56:00Z",
+      "value_usd": 102.05
     },
     {
       "t": "2026-12-27T13:36:00Z",
@@ -68,64 +64,68 @@
       "value_usd": 103.14
     },
     {
-      "t": "2026-12-27T22:36:00Z",
-      "value_usd": 102.68
+      "t": "2026-12-27T20:16:00Z",
+      "value_usd": 104.2
     },
     {
       "t": "2026-12-28T02:56:00Z",
       "value_usd": 102.82
     },
     {
-      "t": "2026-12-28T07:36:00Z",
-      "value_usd": 102.11
+      "t": "2026-12-28T05:16:00Z",
+      "value_usd": 101.17
     },
     {
-      "t": "2026-12-28T11:56:00Z",
-      "value_usd": 104.39
+      "t": "2026-12-28T07:36:00Z",
+      "value_usd": 102.11
     },
     {
       "t": "2026-12-28T14:06:42Z",
       "value_usd": 336.37
     },
     {
+      "t": "2026-12-28T16:16:00Z",
+      "value_usd": 337.52
+    },
+    {
       "t": "2026-12-28T20:16:00Z",
       "value_usd": 337.21
     },
     {
-      "t": "2026-12-28T22:16:00Z",
-      "value_usd": 343.88
+      "t": "2026-12-29T02:36:00Z",
+      "value_usd": 348.6
     },
     {
       "t": "2026-12-29T04:56:00Z",
       "value_usd": 354.47
     },
     {
-      "t": "2026-12-29T06:56:00Z",
-      "value_usd": 344.98
-    },
-    {
       "t": "2026-12-29T11:36:00Z",
       "value_usd": 332.17
+    },
+    {
+      "t": "2026-12-29T13:56:00Z",
+      "value_usd": 329.79
     },
     {
       "t": "2026-12-29T15:56:00Z",
       "value_usd": 334.98
     },
     {
-      "t": "2026-12-29T20:36:00Z",
-      "value_usd": 336.44
-    },
-    {
       "t": "2026-12-29T22:36:00Z",
       "value_usd": 334.02
+    },
+    {
+      "t": "2026-12-30T02:36:00Z",
+      "value_usd": 344.24
     },
     {
       "t": "2026-12-30T04:36:00Z",
       "value_usd": 351.79
     },
     {
-      "t": "2026-12-30T08:56:00Z",
-      "value_usd": 342.61
+      "t": "2026-12-30T10:56:00Z",
+      "value_usd": 344.3
     },
     {
       "t": "2026-12-30T13:16:00Z",
@@ -134,10 +134,6 @@
     {
       "t": "2026-12-30T17:16:00Z",
       "value_usd": 346.54
-    },
-    {
-      "t": "2026-12-30T19:36:00Z",
-      "value_usd": 340.11
     },
     {
       "t": "2026-12-30T23:36:00Z",
@@ -152,20 +148,12 @@
       "value_usd": 352.36
     },
     {
-      "t": "2026-12-31T08:36:00Z",
-      "value_usd": 354.62
-    },
-    {
       "t": "2026-12-31T10:36:00Z",
       "value_usd": 357.36
     },
     {
-      "t": "2026-12-31T15:16:00Z",
-      "value_usd": 354.8
-    },
-    {
-      "t": "2026-12-31T17:16:00Z",
-      "value_usd": 361.5
+      "t": "2026-12-31T12:56:00Z",
+      "value_usd": 357.11
     },
     {
       "t": "2026-12-31T19:16:00Z",
@@ -180,10 +168,6 @@
       "value_usd": 357.52
     },
     {
-      "t": "2027-01-01T05:56:00Z",
-      "value_usd": 362.49
-    },
-    {
       "t": "2027-01-01T07:56:00Z",
       "value_usd": 364.83
     },
@@ -192,8 +176,8 @@
       "value_usd": 363.88
     },
     {
-      "t": "2027-01-01T14:36:00Z",
-      "value_usd": 364.08
+      "t": "2027-01-01T12:16:00Z",
+      "value_usd": 365.24
     },
     {
       "t": "2027-01-01T16:36:00Z",
@@ -204,33 +188,49 @@
       "value_usd": 352.86
     },
     {
-      "t": "2027-01-01T22:56:00Z",
-      "value_usd": 364.15
+      "t": "2027-01-01T20:56:00Z",
+      "value_usd": 354.4
     },
     {
       "t": "2027-01-02T01:16:00Z",
       "value_usd": 370.81
     },
     {
-      "t": "2027-01-02T05:36:00Z",
-      "value_usd": 370.07
+      "t": "2027-01-02T03:36:00Z",
+      "value_usd": 365.1
     },
     {
-      "t": "2027-01-02T06:43:33Z",
-      "value_usd": 368.21
+      "t": "2027-01-02T07:36:00Z",
+      "value_usd": 369.24
     },
     {
-      "t": "2027-01-02T06:43:34Z",
-      "value_usd": 368.25
+      "t": "2027-01-02T09:36:00Z",
+      "value_usd": 369.98
+    },
+    {
+      "t": "2027-01-02T11:36:00Z",
+      "value_usd": 358.3
+    },
+    {
+      "t": "2027-01-02T16:16:00Z",
+      "value_usd": 368.41
+    },
+    {
+      "t": "2027-01-02T16:24:43Z",
+      "value_usd": 371.25
+    },
+    {
+      "t": "2027-01-02T16:24:45Z",
+      "value_usd": 371.22
     }
   ],
   "pnl_curve": [
     {
-      "t": "2026-12-26T06:46:24Z",
-      "pnl_usd": 0.0
+      "t": "2026-12-26T10:56:00Z",
+      "pnl_usd": -104.84
     },
     {
-      "t": "2026-12-26T13:56:00Z",
+      "t": "2026-12-26T11:56:00Z",
       "pnl_usd": 0.0
     },
     {
@@ -238,20 +238,20 @@
       "pnl_usd": 0.01
     },
     {
-      "t": "2026-12-26T22:36:00Z",
-      "pnl_usd": -1.62
+      "t": "2026-12-26T20:36:00Z",
+      "pnl_usd": 0.01
     },
     {
-      "t": "2026-12-27T02:36:00Z",
-      "pnl_usd": -4.12
+      "t": "2026-12-26T22:36:00Z",
+      "pnl_usd": -1.62
     },
     {
       "t": "2026-12-27T04:56:00Z",
       "pnl_usd": -2.69
     },
     {
-      "t": "2026-12-27T11:36:00Z",
-      "pnl_usd": -2.46
+      "t": "2026-12-27T06:56:00Z",
+      "pnl_usd": -2.79
     },
     {
       "t": "2026-12-27T13:36:00Z",
@@ -262,64 +262,68 @@
       "pnl_usd": -1.7
     },
     {
-      "t": "2026-12-27T22:36:00Z",
-      "pnl_usd": -2.16
+      "t": "2026-12-27T20:16:00Z",
+      "pnl_usd": -0.64
     },
     {
       "t": "2026-12-28T02:56:00Z",
       "pnl_usd": -2.02
     },
     {
-      "t": "2026-12-28T07:36:00Z",
-      "pnl_usd": -2.73
+      "t": "2026-12-28T05:16:00Z",
+      "pnl_usd": -3.67
     },
     {
-      "t": "2026-12-28T11:56:00Z",
-      "pnl_usd": -0.45
+      "t": "2026-12-28T07:36:00Z",
+      "pnl_usd": -2.73
     },
     {
       "t": "2026-12-28T14:06:42Z",
       "pnl_usd": -2.1
     },
     {
+      "t": "2026-12-28T16:16:00Z",
+      "pnl_usd": -0.95
+    },
+    {
       "t": "2026-12-28T20:16:00Z",
       "pnl_usd": -1.26
     },
     {
-      "t": "2026-12-28T22:16:00Z",
-      "pnl_usd": 5.41
+      "t": "2026-12-29T02:36:00Z",
+      "pnl_usd": 10.13
     },
     {
       "t": "2026-12-29T04:56:00Z",
       "pnl_usd": 16.0
     },
     {
-      "t": "2026-12-29T06:56:00Z",
-      "pnl_usd": 6.51
-    },
-    {
       "t": "2026-12-29T11:36:00Z",
       "pnl_usd": -6.3
+    },
+    {
+      "t": "2026-12-29T13:56:00Z",
+      "pnl_usd": -8.68
     },
     {
       "t": "2026-12-29T15:56:00Z",
       "pnl_usd": -3.49
     },
     {
-      "t": "2026-12-29T20:36:00Z",
-      "pnl_usd": -2.03
-    },
-    {
       "t": "2026-12-29T22:36:00Z",
       "pnl_usd": -4.45
+    },
+    {
+      "t": "2026-12-30T02:36:00Z",
+      "pnl_usd": 5.77
     },
     {
       "t": "2026-12-30T04:36:00Z",
       "pnl_usd": 13.32
     },
     {
-      "t": "2026-12-30T08:56:00Z",
-      "pnl_usd": 4.14
+      "t": "2026-12-30T10:56:00Z",
+      "pnl_usd": 5.83
     },
     {
       "t": "2026-12-30T13:16:00Z",
@@ -328,10 +332,6 @@
     {
       "t": "2026-12-30T17:16:00Z",
       "pnl_usd": 8.07
-    },
-    {
-      "t": "2026-12-30T19:36:00Z",
-      "pnl_usd": 1.64
     },
     {
       "t": "2026-12-30T23:36:00Z",
@@ -346,20 +346,12 @@
       "pnl_usd": 13.89
     },
     {
-      "t": "2026-12-31T08:36:00Z",
-      "pnl_usd": 16.15
-    },
-    {
       "t": "2026-12-31T10:36:00Z",
       "pnl_usd": 18.89
     },
     {
-      "t": "2026-12-31T15:16:00Z",
-      "pnl_usd": 16.33
-    },
-    {
-      "t": "2026-12-31T17:16:00Z",
-      "pnl_usd": 23.03
+      "t": "2026-12-31T12:56:00Z",
+      "pnl_usd": 18.64
     },
     {
       "t": "2026-12-31T19:16:00Z",
@@ -374,10 +366,6 @@
       "pnl_usd": 19.05
     },
     {
-      "t": "2027-01-01T05:56:00Z",
-      "pnl_usd": 24.02
-    },
-    {
       "t": "2027-01-01T07:56:00Z",
       "pnl_usd": 26.36
     },
@@ -386,8 +374,8 @@
       "pnl_usd": 25.41
     },
     {
-      "t": "2027-01-01T14:36:00Z",
-      "pnl_usd": 25.61
+      "t": "2027-01-01T12:16:00Z",
+      "pnl_usd": 26.77
     },
     {
       "t": "2027-01-01T16:36:00Z",
@@ -398,28 +386,44 @@
       "pnl_usd": 14.39
     },
     {
-      "t": "2027-01-01T22:56:00Z",
-      "pnl_usd": 25.68
+      "t": "2027-01-01T20:56:00Z",
+      "pnl_usd": 15.93
     },
     {
       "t": "2027-01-02T01:16:00Z",
       "pnl_usd": 32.34
     },
     {
-      "t": "2027-01-02T05:36:00Z",
-      "pnl_usd": 31.6
+      "t": "2027-01-02T03:36:00Z",
+      "pnl_usd": 26.63
     },
     {
-      "t": "2027-01-02T06:43:33Z",
-      "pnl_usd": 29.74
+      "t": "2027-01-02T07:36:00Z",
+      "pnl_usd": 30.77
     },
     {
-      "t": "2027-01-02T06:43:34Z",
-      "pnl_usd": 29.78
+      "t": "2027-01-02T09:36:00Z",
+      "pnl_usd": 31.51
     },
     {
-      "t": "2027-01-02T06:43:34Z",
-      "pnl_usd": 29.79
+      "t": "2027-01-02T11:36:00Z",
+      "pnl_usd": 19.83
+    },
+    {
+      "t": "2027-01-02T16:16:00Z",
+      "pnl_usd": 29.94
+    },
+    {
+      "t": "2027-01-02T16:24:43Z",
+      "pnl_usd": 32.78
+    },
+    {
+      "t": "2027-01-02T16:24:45Z",
+      "pnl_usd": 32.75
+    },
+    {
+      "t": "2027-01-02T16:24:45Z",
+      "pnl_usd": 32.76
     }
   ],
   "daily_pnl": [
@@ -449,12 +453,132 @@
     },
     {
       "day": "2027-01-02",
-      "pnl_usd": 0.5
+      "pnl_usd": 11.23
     }
   ],
-  "max_drawdown_pct": -6.59,
-  "daily_pnl_pct": 0.15,
+  "max_drawdown_pct": -7.29,
+  "daily_pnl_pct": 3.32,
   "activity": [
+    {
+      "kind": "open",
+      "coin": "LIT",
+      "side": "Long",
+      "label": "LIT Long opened",
+      "usd": 124.48,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T15:11:25Z"
+    },
+    {
+      "kind": "open",
+      "coin": "ONDO",
+      "side": "Short",
+      "label": "ONDO Short opened",
+      "usd": 306.63,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T15:01:19Z"
+    },
+    {
+      "kind": "close",
+      "coin": "XRP",
+      "side": "Short",
+      "label": "XRP Short closed",
+      "usd": 321.38,
+      "pnl_usd": 15.49,
+      "pnl_eur": 14.64,
+      "time": "2027-01-02T14:58:51Z"
+    },
+    {
+      "kind": "close",
+      "coin": "LIT",
+      "side": "Short",
+      "label": "LIT Short closed",
+      "usd": 65.77,
+      "pnl_usd": -2.56,
+      "pnl_eur": -2.42,
+      "time": "2027-01-02T13:45:46Z"
+    },
+    {
+      "kind": "close",
+      "coin": "LIT",
+      "side": "Short",
+      "label": "LIT Short closed",
+      "usd": 56.37,
+      "pnl_usd": -2.2,
+      "pnl_eur": -2.08,
+      "time": "2027-01-02T13:45:46Z"
+    },
+    {
+      "kind": "open",
+      "coin": "FARTCOIN",
+      "side": "Short",
+      "label": "FARTCOIN Short opened",
+      "usd": 72.19,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T11:07:14Z"
+    },
+    {
+      "kind": "open",
+      "coin": "PUMP",
+      "side": "Long",
+      "label": "PUMP Long opened",
+      "usd": 18.56,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T10:02:47Z"
+    },
+    {
+      "kind": "open",
+      "coin": "PUMP",
+      "side": "Long",
+      "label": "PUMP Long opened",
+      "usd": 41.12,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T10:02:47Z"
+    },
+    {
+      "kind": "open",
+      "coin": "LIT",
+      "side": "Short",
+      "label": "LIT Short opened",
+      "usd": 103.84,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T10:02:45Z"
+    },
+    {
+      "kind": "open",
+      "coin": "LIT",
+      "side": "Short",
+      "label": "LIT Short opened",
+      "usd": 13.54,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T10:02:34Z"
+    },
+    {
+      "kind": "open",
+      "coin": "CASHCAT",
+      "side": "Short",
+      "label": "CASHCAT Short opened",
+      "usd": 62.04,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T09:21:26Z"
+    },
+    {
+      "kind": "open",
+      "coin": "USELESS",
+      "side": "Short",
+      "label": "USELESS Short opened",
+      "usd": 99.37,
+      "pnl_usd": null,
+      "pnl_eur": null,
+      "time": "2027-01-02T07:01:42Z"
+    },
     {
       "kind": "close",
       "coin": "LIT",
@@ -734,225 +858,206 @@
       "pnl_usd": -3.29,
       "pnl_eur": -3.11,
       "time": "2026-12-31T14:55:18Z"
-    },
-    {
-      "kind": "close",
-      "coin": "ALGO",
-      "side": "Long",
-      "label": "ALGO Long closed",
-      "usd": 52.44,
-      "pnl_usd": -1.8,
-      "pnl_eur": -1.7,
-      "time": "2026-12-31T14:43:10Z"
-    },
-    {
-      "kind": "close",
-      "coin": "ALGO",
-      "side": "Long",
-      "label": "ALGO Long closed",
-      "usd": 37.52,
-      "pnl_usd": -1.28,
-      "pnl_eur": -1.21,
-      "time": "2026-12-31T14:43:10Z"
-    },
-    {
-      "kind": "open",
-      "coin": "ZEC",
-      "side": "Long",
-      "label": "ZEC Long opened",
-      "usd": 62.64,
-      "pnl_usd": null,
-      "pnl_eur": null,
-      "time": "2026-12-31T07:18:05Z"
-    },
-    {
-      "kind": "close",
-      "coin": "PUMP",
-      "side": "Long",
-      "label": "PUMP Long closed",
-      "usd": 51.61,
-      "pnl_usd": -2.41,
-      "pnl_eur": -2.27,
-      "time": "2026-12-31T06:49:50Z"
-    },
-    {
-      "kind": "open",
-      "coin": "PUMP",
-      "side": "Long",
-      "label": "PUMP Long opened",
-      "usd": 54.02,
-      "pnl_usd": null,
-      "pnl_eur": null,
-      "time": "2026-12-31T05:12:17Z"
-    },
-    {
-      "kind": "close",
-      "coin": "ZEC",
-      "side": "Long",
-      "label": "ZEC Long closed",
-      "usd": 93.95,
-      "pnl_usd": 8.68,
-      "pnl_eur": 8.2,
-      "time": "2026-12-31T05:09:08Z"
-    },
-    {
-      "kind": "open",
-      "coin": "LIT",
-      "side": "Short",
-      "label": "LIT Short opened",
-      "usd": 67.66,
-      "pnl_usd": null,
-      "pnl_eur": null,
-      "time": "2026-12-31T00:56:15Z"
-    },
-    {
-      "kind": "close",
-      "coin": "PUMP",
-      "side": "Long",
-      "label": "PUMP Long closed",
-      "usd": 63.84,
-      "pnl_usd": 4.44,
-      "pnl_eur": 4.2,
-      "time": "2026-12-31T00:50:47Z"
-    },
-    {
-      "kind": "open",
-      "coin": "NEAR",
-      "side": "Long",
-      "label": "NEAR Long opened",
-      "usd": 62.98,
-      "pnl_usd": null,
-      "pnl_eur": null,
-      "time": "2026-12-30T21:40:58Z"
-    },
-    {
-      "kind": "close",
-      "coin": "XRP",
-      "side": "Short",
-      "label": "XRP Short closed",
-      "usd": 221.78,
-      "pnl_usd": -0.86,
-      "pnl_eur": -0.81,
-      "time": "2026-12-30T21:30:31Z"
-    },
-    {
-      "kind": "close",
-      "coin": "XRP",
-      "side": "Short",
-      "label": "XRP Short closed",
-      "usd": 100.06,
-      "pnl_usd": -0.39,
-      "pnl_eur": -0.37,
-      "time": "2026-12-30T21:30:31Z"
-    },
-    {
-      "kind": "open",
-      "coin": "UNI",
-      "side": "Long",
-      "label": "UNI Long opened",
-      "usd": 134.93,
-      "pnl_usd": null,
-      "pnl_eur": null,
-      "time": "2026-12-30T20:16:37Z"
     }
   ],
-  "stake_eur": 112.58,
-  "stake_usd": 119.17,
-  "stake_pct": 32.36,
-  "available_eur": 235.32,
-  "available_usd": 249.08,
-  "pnl_eur": 28.14,
-  "pnl_usd": 29.79,
-  "pnl_pct": 8.8,
-  "open_count": 5,
+  "stake_eur": 196.99,
+  "stake_usd": 208.51,
+  "stake_pct": 56.17,
+  "available_eur": 153.72,
+  "available_usd": 162.71,
+  "pnl_eur": 30.95,
+  "pnl_usd": 32.76,
+  "pnl_pct": 9.68,
+  "open_count": 10,
   "open_trades": [
-    {
-      "coin": "XRP",
-      "side": "Short",
-      "leverage": 10,
-      "stake_eur": 45.57,
-      "stake_usd": 48.23,
-      "size_eur": 304.39,
-      "size_usd": 322.19,
-      "entry": 0.75028,
-      "mark": 0.717515,
-      "pnl_eur": 13.87,
-      "pnl_usd": 14.68,
-      "pnl_pct": 43.58,
-      "stop": 0.75971,
-      "take_profit": 0.56173,
-      "liquidation": 0.80487949
-    },
     {
       "coin": "WLD",
       "side": "Short",
       "leverage": 10,
-      "stake_eur": 29.12,
-      "stake_usd": 30.82,
-      "size_eur": 211.4,
-      "size_usd": 223.77,
+      "stake_eur": 22.52,
+      "stake_usd": 23.84,
+      "size_eur": 217.79,
+      "size_usd": 230.53,
       "entry": 0.22003,
-      "mark": 0.21252,
-      "pnl_eur": 7.46,
-      "pnl_usd": 7.9,
-      "pnl_pct": 34.09,
+      "mark": 0.21889,
+      "pnl_eur": 1.07,
+      "pnl_usd": 1.14,
+      "pnl_pct": 4.91,
       "stop": 0.22489,
       "take_profit": 0.12285,
-      "liquidation": 0.23028644
+      "liquidation": 0.23008957
     },
     {
       "coin": "BANANA",
       "side": "Long",
       "leverage": 3,
-      "stake_eur": 11.91,
-      "stake_usd": 12.6,
-      "size_eur": 38.24,
-      "size_usd": 40.48,
+      "stake_eur": 18.37,
+      "stake_usd": 19.45,
+      "size_eur": 44.58,
+      "size_usd": 47.19,
       "entry": 4.7672,
-      "mark": 4.60065,
-      "pnl_eur": -1.39,
-      "pnl_usd": -1.47,
-      "pnl_pct": -10.52,
+      "mark": 5.3563,
+      "pnl_eur": 4.95,
+      "pnl_usd": 5.24,
+      "pnl_pct": 37.46,
       "stop": 4.2697,
       "take_profit": 6.0109,
-      "liquidation": 3.80147045
+      "liquidation": 3.78279695
+    },
+    {
+      "coin": "ONDO",
+      "side": "Short",
+      "leverage": 10,
+      "stake_eur": 33.02,
+      "stake_usd": 34.95,
+      "size_eur": 285.59,
+      "size_usd": 302.3,
+      "entry": 0.12681,
+      "mark": 0.125055,
+      "pnl_eur": 4.09,
+      "pnl_usd": 4.33,
+      "pnl_pct": 14.12,
+      "stop": 0.12934,
+      "take_profit": 0.076295,
+      "liquidation": 0.13283195
     },
     {
       "coin": "TAO",
       "side": "Short",
       "leverage": 5,
-      "stake_eur": 11.86,
-      "stake_usd": 12.55,
-      "size_eur": 35.73,
-      "size_usd": 37.82,
+      "stake_eur": 12.99,
+      "stake_usd": 13.75,
+      "size_eur": 34.61,
+      "size_usd": 36.63,
       "entry": 163.62,
-      "mark": 147.175,
-      "pnl_eur": 4.0,
-      "pnl_usd": 4.23,
-      "pnl_pct": 50.3,
+      "mark": 142.495,
+      "pnl_eur": 5.12,
+      "pnl_usd": 5.42,
+      "pnl_pct": 64.45,
       "stop": 171.79,
       "take_profit": 138.87,
-      "liquidation": 178.18611602
+      "liquidation": 178.199052
+    },
+    {
+      "coin": "FARTCOIN",
+      "side": "Short",
+      "leverage": 5,
+      "stake_eur": 14.88,
+      "stake_usd": 15.75,
+      "size_eur": 66.96,
+      "size_usd": 70.87,
+      "entry": 0.06352,
+      "mark": 0.06236,
+      "pnl_eur": 1.25,
+      "pnl_usd": 1.32,
+      "pnl_pct": 9.13,
+      "stop": 0.06647,
+      "take_profit": 0.05833,
+      "liquidation": 0.06928947
     },
     {
       "coin": "VVV",
       "side": "Short",
       "leverage": 3,
-      "stake_eur": 14.13,
-      "stake_usd": 14.96,
-      "size_eur": 38.24,
-      "size_usd": 40.47,
+      "stake_eur": 14.39,
+      "stake_usd": 15.24,
+      "size_eur": 37.98,
+      "size_usd": 40.2,
       "entry": 36.794,
-      "mark": 35.8195,
-      "pnl_eur": 1.04,
-      "pnl_usd": 1.1,
-      "pnl_pct": 7.97,
+      "mark": 35.572,
+      "pnl_eur": 1.3,
+      "pnl_usd": 1.37,
+      "pnl_pct": 9.91,
       "stop": 38.944,
       "take_profit": 33.569,
-      "liquidation": 42.04866144
+      "liquidation": 42.05244273
+    },
+    {
+      "coin": "PUMP",
+      "side": "Long",
+      "leverage": 9,
+      "stake_eur": 4.68,
+      "stake_usd": 4.95,
+      "size_eur": 54.81,
+      "size_usd": 58.02,
+      "entry": 0.003581,
+      "mark": 0.003481,
+      "pnl_eur": -1.57,
+      "pnl_usd": -1.67,
+      "pnl_pct": -25.13,
+      "stop": 0.003424,
+      "take_profit": 0.003859,
+      "liquidation": 0.00335146
+    },
+    {
+      "coin": "LIT",
+      "side": "Long",
+      "leverage": 5,
+      "stake_eur": 23.31,
+      "stake_usd": 24.67,
+      "size_eur": 117.41,
+      "size_usd": 124.27,
+      "entry": 2.3938,
+      "mark": 2.39035,
+      "pnl_eur": -0.19,
+      "pnl_usd": -0.2,
+      "pnl_pct": -0.81,
+      "stop": 2.3176,
+      "take_profit": 3.9173,
+      "liquidation": 2.12825474
+    },
+    {
+      "coin": "CASHCAT",
+      "side": "Short",
+      "leverage": 3,
+      "stake_eur": 20.8,
+      "stake_usd": 22.01,
+      "size_eur": 57.35,
+      "size_usd": 60.71,
+      "entry": 0.04672,
+      "mark": 0.045709,
+      "pnl_eur": 1.26,
+      "pnl_usd": 1.33,
+      "pnl_pct": 6.45,
+      "stop": 0.049532,
+      "take_profit": 0.041798,
+      "liquidation": 0.05339176
+    },
+    {
+      "coin": "USELESS",
+      "side": "Short",
+      "leverage": 3,
+      "stake_eur": 32.03,
+      "stake_usd": 33.9,
+      "size_eur": 93.14,
+      "size_usd": 98.59,
+      "entry": 0.092098,
+      "mark": 0.091342,
+      "pnl_eur": 0.74,
+      "pnl_usd": 0.78,
+      "pnl_pct": 2.36,
+      "stop": 0.096738,
+      "take_profit": 0.083979,
+      "liquidation": 0.10525191
     }
   ],
   "closed_trades": [
+    {
+      "coin": "XRP",
+      "side": "Short",
+      "pnl_eur": 14.64,
+      "pnl_usd": 15.49,
+      "pnl_pct": 4.82,
+      "closed_utc": "2027-01-02T14:58:51Z"
+    },
+    {
+      "coin": "LIT",
+      "side": "Short",
+      "pnl_eur": -4.5,
+      "pnl_usd": -4.76,
+      "pnl_pct": -3.9,
+      "closed_utc": "2027-01-02T13:45:46Z"
+    },
     {
       "coin": "LIT",
       "side": "Short",
@@ -1256,22 +1361,6 @@
       "pnl_usd": 8.04,
       "pnl_pct": 5.21,
       "closed_utc": "2026-12-29T16:16:02Z"
-    },
-    {
-      "coin": "STRK",
-      "side": "Short",
-      "pnl_eur": -3.29,
-      "pnl_usd": -3.48,
-      "pnl_pct": -3.51,
-      "closed_utc": "2026-12-29T13:10:50Z"
-    },
-    {
-      "coin": "HYPE",
-      "side": "Long",
-      "pnl_eur": -1.29,
-      "pnl_usd": -1.37,
-      "pnl_pct": -2.07,
-      "closed_utc": "2026-12-29T11:21:38Z"
     }
   ]
 }
